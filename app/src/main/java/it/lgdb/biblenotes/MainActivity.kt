@@ -42,6 +42,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import it.lgdb.biblenotes.billing.SupportBillingEvent
+import it.lgdb.biblenotes.billing.SupportBillingManager
 import it.lgdb.biblenotes.data.NotesRepository
 import it.lgdb.biblenotes.domain.appStrings
 import it.lgdb.biblenotes.ui.AppMessageEvent
@@ -67,6 +69,7 @@ private sealed interface RootScreen {
 class MainActivity : ComponentActivity() {
 
     private lateinit var repository: NotesRepository
+    private lateinit var supportBillingManager: SupportBillingManager
     private var pendingWidgetIntent by mutableStateOf<Intent?>(null)
 
     override fun onNewIntent(intent: Intent) {
@@ -78,6 +81,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         repository = NotesRepository(applicationContext)
+        supportBillingManager = SupportBillingManager(applicationContext, repository)
+        supportBillingManager.connectAndRefresh()
         pendingWidgetIntent = intent
         enableEdgeToEdge()
 
@@ -91,6 +96,7 @@ class MainActivity : ComponentActivity() {
 
             val appState by appViewModel.uiState.collectAsStateWithLifecycle()
             val editorState by editorViewModel.uiState.collectAsStateWithLifecycle()
+            val supportBillingState by supportBillingManager.uiState.collectAsStateWithLifecycle()
             val strings = remember(appState.language) { appStrings(appState.language) }
             val snackbarHostState = remember { SnackbarHostState() }
 
@@ -123,6 +129,26 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
+            LaunchedEffect(Unit) {
+                supportBillingManager.events.collectLatest { event ->
+                    val currentStrings = appStrings(appViewModel.uiState.value.language)
+                    when (event) {
+                        is SupportBillingEvent.ThankYou -> {
+                            appViewModel.notifyMessage(currentStrings.supportThankYouMessage)
+                        }
+                        SupportBillingEvent.Pending -> {
+                            appViewModel.notifyMessage(currentStrings.supportPendingNotice)
+                        }
+                        SupportBillingEvent.StoreUnavailable -> {
+                            appViewModel.notifyMessage(currentStrings.supportStoreUnavailableMessage)
+                        }
+                        is SupportBillingEvent.Error -> {
+                            appViewModel.notifyMessage(currentStrings.supportErrorMessage)
+                        }
+                    }
+                }
+            }
+
             LaunchedEffect(appState.isEditorOpen, appState.editorTargetNoteId, appState.editorSessionNonce) {
                 if (appState.isEditorOpen) {
                     editorViewModel.loadSession(
@@ -141,8 +167,10 @@ class MainActivity : ComponentActivity() {
             val lifecycleOwner = LocalLifecycleOwner.current
             DisposableEffect(lifecycleOwner) {
                 val observer = LifecycleEventObserver { _, event ->
-                    if (event == Lifecycle.Event.ON_STOP) {
-                        editorViewModel.flushDraftOnBackground()
+                    when (event) {
+                        Lifecycle.Event.ON_RESUME -> supportBillingManager.onResume()
+                        Lifecycle.Event.ON_STOP -> editorViewModel.flushDraftOnBackground()
+                        else -> Unit
                     }
                 }
                 lifecycleOwner.lifecycle.addObserver(observer)
@@ -340,6 +368,7 @@ class MainActivity : ComponentActivity() {
                                                         savedRefsCount = appState.totalSavedRefsCount,
                                                         hasSafetyBackup = appState.hasSafetyBackup,
                                                         importSummary = appState.lastImportSummary,
+                                                        supportBillingState = supportBillingState,
                                                         strings = strings,
                                                         onToggleJwLibrary = appViewModel::setOpenWithJwLibrary,
                                                         onSelectTheme = appViewModel::setTheme,
@@ -355,6 +384,12 @@ class MainActivity : ComponentActivity() {
                                                         onImportBackup = appViewModel::importBackup,
                                                         onDismissImportSummary = appViewModel::dismissImportSummary,
                                                         onRestoreSafetyBackup = appViewModel::restoreSafetyBackup,
+                                                        onSupportTierClick = { activity, productId ->
+                                                            supportBillingManager.launchPurchase(activity, productId)
+                                                        },
+                                                        onRetrySupportBilling = {
+                                                            supportBillingManager.connectAndRefresh()
+                                                        },
                                                         onNotifyMessage = appViewModel::notifyMessage
                                                     )
                                                 }
@@ -368,5 +403,12 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onDestroy() {
+        if (::supportBillingManager.isInitialized) {
+            supportBillingManager.destroy()
+        }
+        super.onDestroy()
     }
 }

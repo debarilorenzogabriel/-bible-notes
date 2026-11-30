@@ -1,5 +1,8 @@
 package it.lgdb.biblenotes.ui.settings
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
@@ -31,7 +34,9 @@ import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
 import androidx.compose.material.icons.automirrored.filled.Label
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.automirrored.filled.Notes
+import androidx.compose.material.icons.filled.Coffee
 import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.FileUpload
 import androidx.compose.material.icons.filled.FormatSize
@@ -40,10 +45,16 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.PrivacyTip
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Restaurant
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.ViewAgenda
+import androidx.compose.material.icons.filled.VolunteerActivism
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -70,6 +81,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import it.lgdb.biblenotes.R
+import it.lgdb.biblenotes.billing.BillingConnectionStatus
+import it.lgdb.biblenotes.billing.SupportBillingUiState
+import it.lgdb.biblenotes.billing.SupportTierId
+import it.lgdb.biblenotes.billing.SupportTierUiModel
 import it.lgdb.biblenotes.domain.AppStrings
 import it.lgdb.biblenotes.domain.BackupPayload
 import it.lgdb.biblenotes.domain.BackupSerializer
@@ -104,6 +119,7 @@ fun SettingsScreen(
     savedRefsCount: Int,
     hasSafetyBackup: Boolean,
     importSummary: ImportSummary?,
+    supportBillingState: SupportBillingUiState,
     strings: AppStrings,
     onToggleJwLibrary: (Boolean) -> Unit,
     onSelectTheme: (ThemeOption) -> Unit,
@@ -119,6 +135,8 @@ fun SettingsScreen(
     onImportBackup: (BackupPayload, ImportMode) -> Unit,
     onDismissImportSummary: () -> Unit,
     onRestoreSafetyBackup: () -> Unit,
+    onSupportTierClick: (Activity, String) -> Unit,
+    onRetrySupportBilling: () -> Unit,
     onNotifyMessage: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -127,6 +145,7 @@ fun SettingsScreen(
 
     var pendingImportPayload by remember { mutableStateOf<BackupPayload?>(null) }
     var showSafetyRestoreConfirm by remember { mutableStateOf(false) }
+    var showPrivacyDialog by remember { mutableStateOf(false) }
 
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
@@ -556,6 +575,21 @@ fun SettingsScreen(
             }
         }
 
+        // Optional Google Play Billing Support Card
+        SupportBibleNotesCard(
+            billingState = supportBillingState,
+            strings = strings,
+            onTierClick = { productId ->
+                val activity = context.findActivity()
+                if (activity != null) {
+                    onSupportTierClick(activity, productId)
+                } else {
+                    onNotifyMessage(strings.supportErrorMessage)
+                }
+            },
+            onRetry = onRetrySupportBilling
+        )
+
         // App Info & Statistics Card
         val versionLabel = remember(context) {
             runCatching {
@@ -660,6 +694,29 @@ fun SettingsScreen(
                         )
                     }
                 }
+
+                Text(
+                    text = strings.settingsIndependentDisclaimer,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.testTag("settings_independent_disclaimer")
+                )
+
+                OutlinedButton(
+                    onClick = { showPrivacyDialog = true },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .defaultMinSize(minHeight = 48.dp)
+                        .testTag("settings_privacy_policy_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.PrivacyTip,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(strings.settingsPrivacyPolicyAction)
+                }
             }
         }
 
@@ -761,6 +818,39 @@ fun SettingsScreen(
                     }
                 ) {
                     Text(strings.confirmAction)
+                }
+            }
+        )
+    }
+
+    if (showPrivacyDialog) {
+        AlertDialog(
+            onDismissRequest = { showPrivacyDialog = false },
+            title = {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.PrivacyTip,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                    Text(strings.privacyPolicyDialogTitle)
+                }
+            },
+            text = {
+                Text(
+                    text = strings.privacyPolicyDialogBody,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { showPrivacyDialog = false },
+                    modifier = Modifier.testTag("close_privacy_policy_button")
+                ) {
+                    Text(strings.closeAction)
                 }
             }
         )
@@ -1009,3 +1099,268 @@ private fun LanguageOptionChip(
         }
     }
 }
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SupportBibleNotesCard(
+    billingState: SupportBillingUiState,
+    strings: AppStrings,
+    onTierClick: (String) -> Unit,
+    onRetry: () -> Unit
+) {
+    SettingsCard(modifier = Modifier.testTag("settings_support_card")) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Top
+            ) {
+                Row(
+                    verticalAlignment = Alignment.Top,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.VolunteerActivism,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier
+                            .padding(top = 2.dp)
+                            .size(20.dp)
+                    )
+                    Column {
+                        Text(
+                            text = strings.settingsSupportTitle,
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        Text(
+                            text = strings.settingsSupportDesc,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+
+            if (billingState.contributionCount > 0) {
+                Surface(
+                    shape = RoundedCornerShape(999.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)),
+                    modifier = Modifier.testTag("support_thank_you_badge")
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Favorite,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(15.dp)
+                        )
+                        Text(
+                            text = strings.settingsSupportThankYouBadge,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    }
+                }
+            }
+
+            if (billingState.hasPendingPurchase) {
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("support_pending_banner")
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Schedule,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = strings.supportPendingNotice,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer
+                        )
+                    }
+                }
+            }
+
+            if (billingState.isLoadingProducts && !billingState.hasAnyAvailableProduct) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp)
+                        .testTag("support_loading_indicator")
+                ) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(18.dp),
+                        strokeWidth = 2.dp
+                    )
+                    Text(
+                        text = "Google Play…",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                billingState.tiers.forEach { tier ->
+                    SupportTierButton(
+                        tier = tier,
+                        strings = strings,
+                        isBusy = billingState.activePurchaseProductId == tier.productId,
+                        anyPurchaseInFlight = billingState.activePurchaseProductId != null,
+                        onClick = { onTierClick(tier.productId) }
+                    )
+                }
+            }
+
+            if (!billingState.isLoadingProducts &&
+                (!billingState.hasAnyAvailableProduct ||
+                    billingState.status == BillingConnectionStatus.UNAVAILABLE ||
+                    billingState.status == BillingConnectionStatus.DISCONNECTED)
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = strings.supportStoreUnavailableMessage,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.testTag("support_unavailable_message")
+                    )
+                    OutlinedButton(
+                        onClick = onRetry,
+                        modifier = Modifier
+                            .defaultMinSize(minHeight = 48.dp)
+                            .testTag("support_billing_retry_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Refresh,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(strings.supportRetryAction)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SupportTierButton(
+    tier: SupportTierUiModel,
+    strings: AppStrings,
+    isBusy: Boolean,
+    anyPurchaseInFlight: Boolean,
+    onClick: () -> Unit
+) {
+    val label = when (tier.tierId) {
+        SupportTierId.COFFEE -> strings.supportTierCoffeeTitle
+        SupportTierId.MEAL -> strings.supportTierMealTitle
+        SupportTierId.GENEROUS -> strings.supportTierGenerousTitle
+    }
+    val icon = when (tier.tierId) {
+        SupportTierId.COFFEE -> Icons.Filled.Coffee
+        SupportTierId.MEAL -> Icons.Filled.Restaurant
+        SupportTierId.GENEROUS -> Icons.Filled.Favorite
+    }
+    val enabled = tier.isAvailable && !anyPurchaseInFlight
+
+    Surface(
+        onClick = onClick,
+        enabled = enabled,
+        shape = RoundedCornerShape(12.dp),
+        color = if (enabled) {
+            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+        } else {
+            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
+        },
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (enabled) {
+                MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
+            } else {
+                MaterialTheme.colorScheme.outlineVariant
+            }
+        ),
+        modifier = Modifier
+            .defaultMinSize(minHeight = 48.dp)
+            .testTag("support_tier_${tier.productId}")
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)
+        ) {
+            if (isBusy) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(16.dp),
+                    strokeWidth = 2.dp
+                )
+            } else {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = if (enabled) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+            Column {
+                Text(
+                    text = label,
+                    style = MaterialTheme.typography.bodySmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (enabled) {
+                        MaterialTheme.colorScheme.onSurface
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    }
+                )
+                Text(
+                    text = tier.formattedPrice ?: strings.supportTierUnavailablePrice,
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = if (enabled) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    }
+                )
+            }
+        }
+    }
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+

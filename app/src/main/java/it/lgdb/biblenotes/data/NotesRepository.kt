@@ -770,6 +770,31 @@ class NotesRepository(context: Context) {
         prefs.edit().putString(KEY_NOTE_TEXT_SIZE, size.name).apply()
     }
 
+    fun getSupportContributionCount(): Int =
+        prefs.getInt(KEY_SUPPORT_COUNT, 0).coerceAtLeast(0)
+
+    fun markPurchaseTokenProcessedAndIncrementIfNew(purchaseToken: String): Boolean {
+        val token = purchaseToken.trim()
+        if (token.isEmpty()) return false
+        val existing = prefs.getStringSet(KEY_PROCESSED_PURCHASE_TOKENS, emptySet())
+            ?.toMutableSet()
+            ?: mutableSetOf()
+        if (!existing.add(token)) {
+            return false
+        }
+        val trimmedSet = if (existing.size > MAX_STORED_PURCHASE_TOKENS) {
+            existing.drop(existing.size - MAX_STORED_PURCHASE_TOKENS).toSet()
+        } else {
+            existing
+        }
+        val nextCount = getSupportContributionCount() + 1
+        prefs.edit()
+            .putStringSet(KEY_PROCESSED_PURCHASE_TOKENS, trimmedSet)
+            .putInt(KEY_SUPPORT_COUNT, nextCount)
+            .apply()
+        return true
+    }
+
     private fun purgeExpiredTrashInternal(db: SQLiteDatabase, now: Long) {
         val cutoff = now - TRASH_RETENTION_MS
         db.delete(
@@ -930,5 +955,8 @@ class NotesRepository(context: Context) {
         private const val KEY_SMART_LISTS = "smart_lists_enabled"
         private const val KEY_HOME_LAYOUT = "home_layout_mode"
         private const val KEY_NOTE_TEXT_SIZE = "note_text_size"
+        private const val KEY_SUPPORT_COUNT = "support_contribution_count"
+        private const val KEY_PROCESSED_PURCHASE_TOKENS = "processed_purchase_tokens"
+        private const val MAX_STORED_PURCHASE_TOKENS = 50
     }
 }
