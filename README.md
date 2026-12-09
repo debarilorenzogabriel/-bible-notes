@@ -28,7 +28,7 @@ Bible Notes does **not** collect, transmit or sell any personal data.
 - All notes are stored locally in a private SQLite database on your device
 - Optional support contributions are handled entirely by Google Play Billing — Bible Notes never receives or stores payment data
 
-Read the full [Privacy Policy](privacy-policy.html).
+Read the full [Privacy Policy](PRIVACY.md) — also available as [privacy-policy.html](privacy-policy.html).
 
 > Bible Notes is an independent, unofficial project. It is not affiliated with, endorsed by, or connected to JW Library, jw.org, or any other third party.
 
