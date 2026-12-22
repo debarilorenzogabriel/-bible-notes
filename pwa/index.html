@@ -9,74 +9,91 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Bible Notes">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png" type="image/png">
 <style>
-:root{--primary:#4a90e2;--on-primary:#fff;--primary-container:#e1ecff;--on-primary-container:#003087;--bg:#fff;--text:#111;--surface:#fff;--variant:#f3f6fb;--muted:#555;--outline:#e1e5e9;--error:#b3261e;--card-top:#fcf5c9;--card-bottom:#f9eea8;--chip-bg:#e1ecff;--chip-text:#003087;--footer:#fff;--footer-active:rgba(47,126,216,.08);--body-size:15px}
+:root{--primary:#4a90e2;--on-primary:#fff;--primary-container:#e1ecff;--on-primary-container:#003087;--bg:#fff;--text:#111;--surface:#fff;--variant:#f3f6fb;--muted:#555;--outline:#e1e5e9;--error:#b3261e;--card-top:#fcf5c9;--card-bottom:#f9eea8;--chip-bg:#e1ecff;--chip-text:#003087;--footer:#fff;--footer-active:rgba(47,126,216,.08);--body-size:15px;--body-lh:28px}
 body[data-theme=dark]{--primary:#8ab4f8;--on-primary:#0b2245;--primary-container:#2b3b5c;--on-primary-container:#e5ecff;--bg:#121212;--text:#f5f5f5;--surface:#1e1e1e;--variant:#22252c;--muted:#aaa;--outline:#333;--error:#f2b8b5;--card-top:#272c35;--card-bottom:#21252d;--chip-bg:#2b3b5c;--chip-text:#e5ecff;--footer:#1e1e1e;--footer-active:rgba(138,180,248,.16)}
 body[data-theme=sepia]{--primary:#b5732c;--primary-container:#f0d8b0;--on-primary-container:#5b3a1a;--bg:#f8f2e6;--text:#3b2b1a;--surface:#f8f2e6;--variant:#f2e4d0;--muted:#6b4b2a;--outline:#e0c8a0;--card-top:#f7e8c6;--card-bottom:#f2dcb0;--chip-bg:#f0d8b0;--chip-text:#5b3a1a;--footer:#f8f2e6;--footer-active:rgba(181,115,44,.12)}
 body[data-theme=blue]{--primary:#003087;--primary-container:#d3e3ff;--on-primary-container:#003087;--bg:#e8f0ff;--text:#102040;--surface:#e8f0ff;--variant:#d9e4ff;--muted:#4a5a80;--outline:#bfd0ff;--card-top:#f2f7ff;--card-bottom:#e4eeff;--chip-bg:#d3e3ff;--chip-text:#003087;--footer:#e8f0ff;--footer-active:rgba(0,48,135,.12)}
 *{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent}
 #app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
-main{flex:1;padding:14px 16px 96px}
-.topbar{display:flex;align-items:center;gap:8px;min-height:48px}
+main{flex:1;padding:14px 16px 120px}
+.topbar{display:flex;align-items:center;gap:4px;min-height:48px}
 .topbar h1{font-size:17px;margin:0;flex:1;font-weight:700}
-.iconbtn{border:0;background:transparent;color:var(--text);font-size:20px;padding:8px;cursor:pointer;border-radius:50%}
+.iconbtn{border:0;background:transparent;color:var(--text);font-size:19px;padding:8px;cursor:pointer;border-radius:50%;min-width:40px}
+.iconbtn:disabled{opacity:.3}
 .primary{background:var(--primary);color:var(--on-primary);border:0;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;cursor:pointer}
 .secondary{background:transparent;color:var(--primary);border:1px solid var(--outline);border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer}
 .search{display:flex;align-items:center;gap:8px;border:1px solid var(--outline);border-radius:14px;padding:0 14px;margin:10px 0;background:var(--surface)}
-.search input{flex:1;border:0;outline:0;background:transparent;color:var(--text);height:48px;font-size:15px}
-.sortrow{display:flex;gap:8px;align-items:center;margin:6px 0 14px}
+.search input{flex:1;border:0;outline:0;background:transparent;color:var(--text);height:48px;font-size:15px;min-width:0}
+.sortrow{display:flex;gap:8px;align-items:center;margin:6px 0 14px;flex-wrap:wrap}
 .sortchip{border:1px solid var(--outline);background:var(--surface);color:var(--text);border-radius:10px;padding:7px 12px;font-size:13px;cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.grid.list{grid-template-columns:1fr}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid.list{grid-template-columns:1fr}
 .card{background:linear-gradient(180deg,var(--card-top),var(--card-bottom));border-radius:16px;padding:14px;min-height:150px;cursor:pointer;display:flex;flex-direction:column;position:relative}
 .card h3{margin:0 0 8px;font-size:15px;padding-right:18px}
-.card p{margin:0;font-size:13px;line-height:1.45;color:var(--text);opacity:.85;flex:1;white-space:pre-wrap;overflow:hidden}
+.card p{margin:0;font-size:13px;line-height:1.45;opacity:.85;flex:1;white-space:pre-wrap;overflow:hidden}
 .card .ref{color:var(--primary);font-size:12px;font-weight:600;margin-top:8px}
 .card .meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:10px}
-.pin{position:absolute;top:10px;right:12px;color:#c0392b;font-size:13px}
+.pin{position:absolute;top:10px;right:12px;font-size:13px}
 .empty{text-align:center;color:var(--muted);padding:48px 20px;line-height:1.6}
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);background:var(--footer);border-top:1px solid var(--outline);display:flex;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:20}
 nav button{flex:1;border:0;background:transparent;color:var(--text);font-size:12px;cursor:pointer;padding:6px;border-radius:999px}
 nav button .ic{display:block;font-size:20px;margin-bottom:2px}
 nav button.active{color:var(--primary)}
 nav button.active .ic{background:var(--footer-active);border-radius:999px;width:56px;margin:0 auto 2px;padding:2px 0}
-.labelrow{display:flex;align-items:center;gap:10px;border:1px solid var(--outline);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+.labelrow{display:flex;align-items:center;gap:8px;border:1px solid var(--outline);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
 .chip{background:var(--chip-bg);color:var(--chip-text);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600;border:0;cursor:pointer}
-.labelrow .sp{flex:1}
+.labelrow .sp{flex:1;min-width:0}
 .panel{border:1px solid var(--outline);border-radius:18px;padding:16px;margin-bottom:14px;background:var(--surface)}
 .panel h3{margin:0 0 4px;font-size:15px}.panel p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.5}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{border:1px solid var(--outline);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 16px;cursor:pointer;font-size:14px}
 .pill.sel{border-color:var(--primary);color:var(--primary);background:var(--primary-container);font-weight:600}
+.pill:disabled{opacity:.55}
 .rowbtns{display:flex;gap:10px}.rowbtns>*{flex:1}
-#editorTitle{width:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:19px;font-weight:700;padding:10px 2px}
-#editorBody{width:100%;min-height:46dvh;border:1px solid var(--outline);border-radius:14px;background:var(--surface);color:var(--text);padding:16px;font-size:var(--body-size);line-height:1.65;font-family:inherit;resize:vertical;outline:none}
+.switchrow{display:flex;align-items:center;gap:12px}.switchrow .sp{flex:1}
+.switch{width:52px;height:32px;border-radius:999px;border:1px solid var(--outline);background:var(--variant);position:relative;cursor:pointer;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left .15s}
+.switch.on{background:var(--primary)}.switch.on::after{left:23px}
+#editorTitle{width:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:19px;font-weight:700;padding:10px 2px;font-family:inherit}
+#editorBody{width:100%;min-height:44dvh;border:1px solid var(--outline);border-radius:14px;background:var(--surface);color:var(--text);padding:16px;font-size:var(--body-size);line-height:var(--body-lh);font-family:inherit;outline:none;white-space:pre-wrap;word-break:break-word}
+#editorBody:empty::before{content:attr(data-ph);color:var(--muted);pointer-events:none}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .tag{border:1px solid var(--outline);border-radius:10px;padding:6px 10px;font-size:13px;background:var(--surface)}
 .tag button{border:0;background:none;color:var(--muted);cursor:pointer}
-.toolbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);background:var(--primary-container);display:flex;justify-content:flex-end;gap:18px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));z-index:20}
-.toolbar button{border:0;background:none;color:var(--primary);font-weight:600;font-size:14px;cursor:pointer}
-.readbody{font-size:var(--body-size);line-height:1.7;white-space:pre-wrap;border:1px solid var(--outline);border-radius:14px;padding:16px;background:var(--surface)}
-.readbody .bref{color:var(--primary);font-weight:600;cursor:pointer;text-decoration:none}
+.toolbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);background:var(--primary-container);display:flex;align-items:center;gap:2px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:20;overflow-x:auto;scrollbar-width:none}
+.toolbar::-webkit-scrollbar{display:none}
+.toolbar button{border:0;background:none;color:var(--primary);font-weight:600;font-size:14px;cursor:pointer;padding:9px 10px;border-radius:10px;white-space:nowrap;flex:none}
+.toolbar button.sel{background:var(--surface)}
+.toolbar button:disabled{opacity:.35}
+.toolbar .sep{width:1px;height:22px;background:var(--outline);flex:none;margin:0 4px}
+.toolbar .dot{width:24px;height:24px;border-radius:50%;border:1.2px solid var(--muted);padding:0;margin:0 4px}
+.readbody{font-size:var(--body-size);line-height:var(--body-lh);white-space:pre-wrap;word-break:break-word;border:1px solid var(--outline);border-radius:14px;padding:16px;background:var(--surface)}
+.bref{background:var(--chip-bg);color:var(--chip-text);font-weight:600;border-radius:8px;padding:1px 7px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.nlink{color:var(--primary);text-decoration:underline}
+.hl-YELLOW{background:#fff59d;color:#111;border-radius:3px}.hl-ORANGE{background:#ffcc80;color:#111;border-radius:3px}.hl-PURPLE{background:#b39ddb;color:#111;border-radius:3px}.hl-GREEN{background:#a5d6a7;color:#111;border-radius:3px}
 .readfoot{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);background:var(--footer);border-top:1px solid var(--outline);display:flex;align-items:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:20}
 .readfoot .hint{flex:1;color:var(--primary);font-size:12px;line-height:1.4}
-.timer{background:var(--primary-container);color:var(--on-primary-container);border-radius:999px;padding:7px 12px;font-weight:600;font-size:13px;border:0;cursor:pointer}
-dialog{border:0;border-radius:22px;padding:20px;width:min(480px,92vw);background:var(--surface);color:var(--text);max-height:86dvh}
+.timer{background:var(--primary-container);color:var(--on-primary-container);border-radius:999px;padding:7px 12px;font-weight:600;font-size:13px;border:0;cursor:pointer;white-space:nowrap}
+dialog{border:0;border-radius:22px;padding:20px;width:min(480px,92vw);background:var(--surface);color:var(--text);max-height:86dvh;overflow:auto}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 dialog h3{margin:0;font-size:16px}
 .dlghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.link{border:0;background:none;color:var(--primary);font-weight:600;cursor:pointer;font-size:14px}
+.link{border:0;background:none;color:var(--primary);font-weight:600;cursor:pointer;font-size:14px;padding:6px}
 .sect{font-size:11px;letter-spacing:.08em;color:var(--muted);margin:16px 0 8px;font-weight:700}
 .books{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .books button{border:1px solid var(--outline);background:var(--variant);color:var(--text);border-radius:10px;padding:11px 2px;font-size:13px;cursor:pointer}
-.field{width:100%;border:1px solid var(--outline);border-radius:12px;padding:12px;background:var(--surface);color:var(--text);font-size:15px;margin:8px 0}
-.menu{position:absolute;right:16px;top:56px;background:var(--surface);border:1px solid var(--outline);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:6px;z-index:30;min-width:210px}
-.menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--text);padding:11px 12px;font-size:14px;cursor:pointer;border-radius:10px}
+.field{width:100%;border:1px solid var(--outline);border-radius:12px;padding:12px;background:var(--surface);color:var(--text);font-size:15px;margin:8px 0;font-family:inherit}
+.menu{position:absolute;right:16px;top:56px;background:var(--surface);border:1px solid var(--outline);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:6px;z-index:30;min-width:220px}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--text);padding:11px 12px;font-size:14px;cursor:pointer;border-radius:10px;font-family:inherit}
 .hidden{display:none!important}
-.install{margin:0 0 14px}
 .small{font-size:12px;color:var(--muted);line-height:1.5}
+.banner{display:flex;align-items:center;gap:10px;background:var(--primary-container);color:var(--on-primary-container);border-radius:14px;padding:10px 14px;margin:10px 0;font-size:13px}
+.banner .sp{flex:1}
+.findbar{display:flex;align-items:center;gap:4px;border:1px solid var(--outline);border-radius:14px;padding:4px 8px;margin:8px 0;background:var(--surface)}
+.findbar input{flex:1;border:0;outline:0;background:transparent;color:var(--text);height:40px;font-size:15px;min-width:0;font-family:inherit}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#222;color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;z-index:50;max-width:92vw;text-align:center}
 </style>
 </head>
 <body>
@@ -84,108 +101,358 @@ dialog h3{margin:0;font-size:16px}
 <dialog id="dlg"></dialog>
 <script>
 "use strict";
-const BOOKS=[["Gen","Genesi",50],["Eso","Esodo",40],["Le","Levitico",27],["Nu","Numeri",36],["De","Deuteronomio",34],["Gsè","Giosuè",24],["Gdc","Giudici",21],["Ru","Rut",4],["1Sa","1 Samuele",31],["2Sa","2 Samuele",24],["1Re","1 Re",22],["2Re","2 Re",25],["1Cr","1 Cronache",29],["2Cr","2 Cronache",36],["Esd","Esdra",10],["Ne","Neemia",13],["Est","Ester",10],["Gb","Giobbe",42],["Sl","Salmi",150],["Pr","Proverbi",31],["Ec","Ecclesiaste",12],["Ca","Cantico dei Cantici",8],["Isa","Isaia",66],["Ger","Geremia",52],["La","Lamentazioni",5],["Ez","Ezechiele",48],["Da","Daniele",12],["Os","Osea",14],["Gle","Gioele",3],["Am","Amos",9],["Abd","Abdia",1],["Gna","Giona",4],["Mic","Michea",7],["Na","Naum",3],["Aba","Abacuc",3],["Sof","Sofonia",3],["Ag","Aggeo",2],["Zac","Zaccaria",14],["Mal","Malachia",4],["Mt","Matteo",28],["Mr","Marco",16],["Lu","Luca",24],["Gv","Giovanni",21],["At","Atti",28],["Ro","Romani",16],["1Co","1 Corinti",16],["2Co","2 Corinti",13],["Gal","Galati",6],["Ef","Efesini",6],["Flp","Filippesi",4],["Col","Colossesi",4],["1Ts","1 Tessalonicesi",5],["2Ts","2 Tessalonicesi",3],["1Tm","1 Timoteo",6],["2Tm","2 Timoteo",4],["Tit","Tito",3],["Flm","Filemone",1],["Eb","Ebrei",13],["Gc","Giacomo",5],["1Pt","1 Pietro",5],["2Pt","2 Pietro",3],["1Gv","1 Giovanni",5],["2Gv","2 Giovanni",1],["3Gv","3 Giovanni",1],["Gda","Giuda",1],["Ri","Rivelazione",22]];
-const KEY="bible-notes-pwa-v1";
-const now=Date.now();
+/* [abbrIt,nameIt,abbrEn,nameEn,chapters] — BibleCatalog Android */
+const BOOKS=[["Gen","Genesi","Gen","Genesis",50],["Eso","Esodo","Ex","Exodus",40],["Le","Levitico","Lev","Leviticus",27],["Nu","Numeri","Num","Numbers",36],["De","Deuteronomio","Deut","Deuteronomy",34],["Gsè","Giosuè","Josh","Joshua",24],["Gdc","Giudici","Judg","Judges",21],["Ru","Rut","Ruth","Ruth",4],["1Sa","1 Samuele","1Sa","1 Samuel",31],["2Sa","2 Samuele","2Sa","2 Samuel",24],["1Re","1 Re","1Ki","1 Kings",22],["2Re","2 Re","2Ki","2 Kings",25],["1Cr","1 Cronache","1Ch","1 Chronicles",29],["2Cr","2 Cronache","2Ch","2 Chronicles",36],["Esd","Esdra","Ezr","Ezra",10],["Ne","Neemia","Neh","Nehemiah",13],["Est","Ester","Est","Esther",10],["Gb","Giobbe","Job","Job",42],["Sl","Salmi","Ps","Psalms",150],["Pr","Proverbi","Pr","Proverbs",31],["Ec","Ecclesiaste","Ec","Ecclesiastes",12],["Ca","Cantico dei Cantici","Ca","Song of Solomon",8],["Isa","Isaia","Isa","Isaiah",66],["Ger","Geremia","Jer","Jeremiah",52],["La","Lamentazioni","La","Lamentations",5],["Ez","Ezechiele","Eze","Ezekiel",48],["Da","Daniele","Da","Daniel",12],["Os","Osea","Ho","Hosea",14],["Gle","Gioele","Joe","Joel",3],["Am","Amos","Am","Amos",9],["Abd","Abdia","Ob","Obadiah",1],["Gna","Giona","Jon","Jonah",4],["Mic","Michea","Mic","Micah",7],["Na","Naum","Na","Nahum",3],["Aba","Abacuc","Hab","Habakkuk",3],["Sof","Sofonia","Zep","Zephaniah",3],["Ag","Aggeo","Hag","Haggai",2],["Zac","Zaccaria","Zec","Zechariah",14],["Mal","Malachia","Mal","Malachi",4],["Mt","Matteo","Mt","Matthew",28],["Mr","Marco","Mr","Mark",16],["Lu","Luca","Lu","Luke",24],["Gv","Giovanni","Joh","John",21],["At","Atti","Ac","Acts",28],["Ro","Romani","Ro","Romans",16],["1Co","1 Corinti","1Co","1 Corinthians",16],["2Co","2 Corinti","2Co","2 Corinthians",13],["Gal","Galati","Ga","Galatians",6],["Ef","Efesini","Eph","Ephesians",6],["Flp","Filippesi","Php","Philippians",4],["Col","Colossesi","Col","Colossians",4],["1Ts","1 Tessalonicesi","1Th","1 Thessalonians",5],["2Ts","2 Tessalonicesi","2Th","2 Thessalonians",3],["1Tm","1 Timoteo","1Ti","1 Timothy",6],["2Tm","2 Timoteo","2Ti","2 Timothy",4],["Tit","Tito","Tit","Titus",3],["Flm","Filemone","Phm","Philemon",1],["Eb","Ebrei","Heb","Hebrews",13],["Gc","Giacomo","Jas","James",5],["1Pt","1 Pietro","1Pe","1 Peter",5],["2Pt","2 Pietro","2Pe","2 Peter",3],["1Gv","1 Giovanni","1Jo","1 John",5],["2Gv","2 Giovanni","2Jo","2 John",1],["3Gv","3 Giovanni","3Jo","3 John",1],["Gda","Giuda","Jude","Jude",1],["Ri","Rivelazione","Re","Revelation",22]];
+const HL={YELLOW:"#fff59d",ORANGE:"#ffcc80",PURPLE:"#b39ddb",GREEN:"#a5d6a7"};
+const STR={
+it:{home:"Le mie note",searchPh:"Cerca nel testo o nei riferimenti...",newNote:"Nuova nota",empty:"Nessuna nota trovata. Crea una nuova nota o modifica i filtri.",sort:"Ordina",sortUpdated:"Ultima modifica",sortCreated:"Data creazione",sortTitle:"Titolo (A-Z)",grid:"Griglia",list:"Lista",trash:"Cestino",trashEmpty:"Il cestino è vuoto.",trashNotice:"Le note nel cestino vengono eliminate definitivamente dopo 30 giorni.",emptyTrash:"Svuota cestino",emptyTrashQ:"Svuotare il cestino?",restore:"Ripristina",delForever:"Elimina",delForeverQ:"Eliminare definitivamente?",daysLeft:d=>`Eliminazione tra ${d} giorni`,untitled:"Senza titolo",copy:"Copia",share:"Condividi",exportPdf:"Esporta PDF",pin:"Fissa",unpin:"Sgancia",edit:"Modifica",moveTrash:"Sposta nel cestino",copied:"Nota copiata negli appunti.",maxPin:"Puoi fissare al massimo 4 note.",labels:"Etichette",newLabel:"Nuova etichetta",labelsPh:"Cerca etichette...",labelsEmpty:"Nessuna etichetta ancora presente.",filter:"Filtra",rename:"Rinomina",del:"Elimina",newLabelQ:"Nome della nuova etichetta",labelPh:"Etichetta",renameQ:"Rinomina etichetta",delLabelBody:n=>`Eliminare l'etichetta "${n}" da tutte le note?`,labelExists:"Etichetta già presente.",settings:"Impostazioni",jwTitle:"Bibbia con JW Library",jwDesc:"Apre riferimenti biblici su JW library.",theme:"Tema",themeDesc:"Scegli lo stile dell’app.",light:"Chiaro",dark:"Scuro",sepia:"Seppia",blue:"Blu",system:"Sistema",language:"Lingua",langDesc:"Scegli la tua lingua.",backup:"Esporta / importa note",backupDesc:"Salva un backup delle tue note o ripristinalo da file.",import:"Importa",export:"Esporta",nothingExport:"Nessuna nota da esportare.",importOk:"Importazione completata.",invalidBackup:"File di backup non valido.",importQ:"Importare backup?",importSummary:(n,l)=>`Il file contiene ${n} note e ${l} etichette.`,merge:"Unisci alle esistenti",replaceAll:"Sostituisci tutto",keepOn:"Mantieni schermo attivo in lettura",keepOnDesc:"Evita che il display si spenga mentre leggi gli appunti durante discorsi, adunanze o studio.",refStyle:"Stile dei riquadri biblici",refStyleDesc:"Scegli se mostrare il libro abbreviato o il nome completo.",refAbbr:"Mt 5:5 (Abbreviato)",refFull:"Matteo 5:5 (Completo)",smart:"Elenchi intelligenti",smartDesc:'Converte automaticamente "-" in "•" e continua gli elenchi andando a capo.',homeLayout:"Layout della Home",homeLayoutDesc:"Scegli la disposizione delle note nella schermata principale.",grid2:"Griglia (2 colonne)",list1:"Lista (1 colonna)",info:"Info app e statistiche",infoDesc:"Riepilogo rapido della tua libreria di appunti.",version:"Versione",statActive:"Note attive",statTrash:"Nel cestino",statLabels:"Etichette",statRefs:"Scritture salvate",disclaimer:"App indipendente e non ufficiale, non affiliata con JW Library né jw.org.",privacy:"Informativa sulla privacy",privacyBody:"Bible Notes funziona completamente offline e non raccoglie, non traccia né condivide alcun dato personale.\n\n• Tutte le note, le etichette e le preferenze restano salvate solo sul tuo dispositivo.\n• Non è richiesto alcun account e non sono presenti pubblicità o analisi di terze parti.\n• Backup JSON, esportazioni PDF e apertura di riferimenti biblici o link esterni avvengono solo su tua azione esplicita.\n\nContatto sviluppatore:\ndebari.lorenzogabriel@gmail.com",textSize:"Dimensione del testo",textSizeDesc:"Scegli la grandezza del testo durante lettura e scrittura.",small:"Piccolo",normal:"Normale",large:"Grande",xlarge:"Molto grande",support:"Sostieni Bible Notes",supportDesc:"L'app resta completamente gratuita e sbloccata. Se ti è utile, puoi offrire un contributo facoltativo.",coffee:"Offri un caffè",meal:"Sostegno standard",generous:"Sostegno speciale",soon:"Presto",navNotes:"Note",navLabels:"Etichette",navSettings:"Impostazioni",editTitle:"Modifica nota",readTitle:"Nota",titlePh:"Titolo (facoltativo)",bodyPh:"Scrivi qui la tua nota… Seleziona del testo per evidenziarlo o inserisci riferimenti biblici.",bold:"Grassetto",italic:"Corsivo",hlColors:"Colori evidenziazione",clearHl:"Rimuovi evidenziazione",addLink:"Aggiungi link",editLink:"Modifica link",linkUrl:"Indirizzo (es. https://...)",linkText:"Testo del link (facoltativo)",removeLink:"Rimuovi link",invalidUrl:"Inserisci un indirizzo web, email o telefono valido.",reference:"Riferimento",label:"Etichetta",addTagPh:"Aggiungi etichetta e premi invio",save:"Salva",cancel:"Annulla",undo:"Annulla",redo:"Ripristina",saved:"Salvato",selectFirst:"Seleziona prima una parte di testo per applicare o rimuovere l'evidenziazione.",noteSaved:"Nota salvata.",confirmTrashQ:"Spostare nel cestino?",confirmTrashBody:"Potrai ripristinare la nota dal Cestino entro 30 giorni.",confirm:"Conferma",selectBook:"Seleziona un libro della Bibbia",hebrew:"Scritture Ebraico-Aramaiche",greek:"Scritture Greche-Cristiane",chapter:"Seleziona capitolo",verse:"Inserisci il versetto",versePh:"Es. 3 oppure 3-5 (facoltativo)",insert:"Inserisci",close:"Chiudi",back:"Indietro",refsInNote:"Riferimenti nella nota:",tapHint:"Tocca il testo per modificare, o una scrittura per aprirla.",convertPrefix:"Converti scrittura:",convertAll:c=>`Tutte (${c})`,convert:"Converti in riquadro scrittura",find:"Cerca nella nota",findPh:"Cerca parola o versetto...",lock:"Blocca nota",unlock:"Sblocca nota",locked:"Bloccata",lockShort:"Blocca",lockedHint:"Solo lettura bloccata: tocca il lucchetto per sbloccare.",noteLocked:"Nota bloccata in sola lettura.",noteUnlocked:"Nota sbloccata.",timerOptions:"Opzioni timer",stopwatch:"Cronometro (tempo trascorso)",countdown:"Tempo residuo",customDur:"Durata personalizzata…",customTitle:"Imposta durata timer",minutes:"Minuti (1–180)",reset:"Azzera",installTitle:"Installa su iPhone",installBody:"Apri questa pagina in Safari, tocca Condividi e poi “Aggiungi alla schermata Home”. Le note restano solo su questo dispositivo.",emptyNote:"Nota vuota",pdfSave:"Salva file PDF",pdfPrint:"Stampa PDF"},
+en:{home:"My notes",searchPh:"Search text or references...",newNote:"New note",empty:"No notes found. Create a new note or adjust your filters.",sort:"Sort",sortUpdated:"Last modified",sortCreated:"Date created",sortTitle:"Title (A-Z)",grid:"Grid",list:"List",trash:"Trash",trashEmpty:"Trash is empty.",trashNotice:"Notes in Trash are permanently deleted after 30 days.",emptyTrash:"Empty trash",emptyTrashQ:"Empty trash?",restore:"Restore",delForever:"Delete",delForeverQ:"Delete permanently?",daysLeft:d=>`Deletes in ${d} days`,untitled:"Untitled note",copy:"Copy",share:"Share",exportPdf:"Export PDF",pin:"Pin",unpin:"Unpin",edit:"Edit",moveTrash:"Move to Trash",copied:"Note copied to clipboard.",maxPin:"You can pin at most 4 notes.",labels:"Labels",newLabel:"New label",labelsPh:"Search labels...",labelsEmpty:"No labels yet.",filter:"Filter",rename:"Rename",del:"Delete",newLabelQ:"New label name",labelPh:"Label",renameQ:"Rename label",delLabelBody:n=>`Delete label "${n}" from all notes?`,labelExists:"Label already exists.",settings:"Settings",jwTitle:"Open with JW Library",jwDesc:"Open Bible references in JW Library.",theme:"Theme",themeDesc:"Choose the app color style.",light:"Light",dark:"Dark",sepia:"Sepia",blue:"Blue",system:"System",language:"Language",langDesc:"Choose your language.",backup:"Export / import notes",backupDesc:"Save a JSON backup of your notes or restore it from a file.",import:"Import",export:"Export",nothingExport:"No notes to export.",importOk:"Import completed.",invalidBackup:"Invalid backup file.",importQ:"Import backup?",importSummary:(n,l)=>`This file contains ${n} notes and ${l} labels.`,merge:"Merge with existing",replaceAll:"Replace all",keepOn:"Keep screen on while reading",keepOnDesc:"Prevent the display from turning off while reading notes during talks, meetings, or study.",refStyle:"Scripture chip style",refStyleDesc:"Choose whether Bible chips show the abbreviated or full book name.",refAbbr:"Mt 5:5 (Short)",refFull:"Matthew 5:5 (Full)",smart:"Smart lists",smartDesc:'Automatically convert "-" into "•" and continue lists on Enter.',homeLayout:"Home layout",homeLayoutDesc:"Choose how notes are arranged on the home screen.",grid2:"Grid (2 columns)",list1:"List (1 column)",info:"App info & statistics",infoDesc:"Quick summary of your notes library.",version:"Version",statActive:"Active notes",statTrash:"In trash",statLabels:"Labels",statRefs:"Saved scriptures",disclaimer:"Independent, unofficial app; not affiliated with JW Library or jw.org.",privacy:"Privacy Policy",privacyBody:"Bible Notes works completely offline and does not collect, track, or share any personal data.\n\n• All notes, labels, and preferences remain stored exclusively on your device.\n• No account is required and there are no ads or third-party analytics SDKs.\n• JSON backups, PDF exports, sharing, and opening Bible references or external links happen only on your explicit action.\n\nDeveloper contact:\ndebari.lorenzogabriel@gmail.com",textSize:"Text size",textSizeDesc:"Choose note text size for reading and editing.",small:"Small",normal:"Normal",large:"Large",xlarge:"Extra large",support:"Support Bible Notes",supportDesc:"All features are completely free. If you find the app helpful, you can send an optional tip.",coffee:"Buy a coffee",meal:"Standard support",generous:"Generous support",soon:"Coming soon",navNotes:"Notes",navLabels:"Labels",navSettings:"Settings",editTitle:"Edit note",readTitle:"Note",titlePh:"Title (optional)",bodyPh:"Write your note here… Select text to highlight it or insert Bible references.",bold:"Bold",italic:"Italic",hlColors:"Highlight colors",clearHl:"Remove highlight",addLink:"Add link",editLink:"Edit link",linkUrl:"Address (e.g. https://...)",linkText:"Link text (optional)",removeLink:"Remove link",invalidUrl:"Enter a valid web address, email, or phone link.",reference:"Reference",label:"Label",addTagPh:"Add label and press Enter",save:"Save",cancel:"Cancel",undo:"Undo",redo:"Redo",saved:"Saved",selectFirst:"Select some text first to apply or clear a highlight.",noteSaved:"Note saved.",confirmTrashQ:"Move to Trash?",confirmTrashBody:"You can restore this note from Trash within 30 days.",confirm:"Confirm",selectBook:"Select a Bible book",hebrew:"Hebrew-Aramaic Scriptures",greek:"Christian Greek Scriptures",chapter:"Select chapter",verse:"Enter verse",versePh:"E.g. 3 or 3-5 (optional)",insert:"Insert",close:"Close",back:"Back",refsInNote:"References in note:",tapHint:"Tap text to edit, or tap a scripture to open it.",convertPrefix:"Convert scripture:",convertAll:c=>`All (${c})`,convert:"Convert to scripture chip",find:"Find in note",findPh:"Search word or verse...",lock:"Lock note",unlock:"Unlock note",locked:"Locked",lockShort:"Lock",lockedHint:"Read-only locked: tap the padlock to edit.",noteLocked:"Note locked in read-only mode.",noteUnlocked:"Note unlocked.",timerOptions:"Timer options",stopwatch:"Stopwatch (elapsed)",countdown:"Countdown (remaining)",customDur:"Custom duration…",customTitle:"Set timer duration",minutes:"Minutes (1–180)",reset:"Reset",installTitle:"Install on iPhone",installBody:"Open this page in Safari, tap Share, then “Add to Home Screen”. Notes stay only on this device.",emptyNote:"Empty note",pdfSave:"Save PDF file",pdfPrint:"Print PDF"}};
+const KEY="bible-notes-pwa-v1",now=Date.now();
 const seed={notes:[
 {id:"n1",title:"Adunanza: punti da ricordare",content:{text:"• Preparare un commento semplice e sincero…",highlights:[],bibleRefs:[],links:[],bolds:[],italics:[]},tags:["Adunanza"],createdAt:now-864e5,updatedAt:now-36e5,pinned:false,locked:false,deletedAt:null},
 {id:"n2",title:"Preghiera",content:{text:"Quando l’ansia si fa sentire, posso rivolgermi a Geova con gratitudine… Flp 4:6,7",highlights:[],bibleRefs:[{start:72,end:82,bookNumber:50,bookName:"Flp",chapter:4,verseSpec:"6,7"}],links:[],bolds:[],italics:[]},tags:["Preghiera"],createdAt:now-864e5,updatedAt:now-72e5,pinned:false,locked:false,deletedAt:null},
 {id:"n3",title:"Studio personale",content:{text:"Umiltà, mitezza e desiderio di giustizia sono qualità da coltivare… Mt 5:3-9",highlights:[],bibleRefs:[{start:68,end:77,bookNumber:40,bookName:"Mt",chapter:5,verseSpec:"3-9"}],links:[],bolds:[],italics:[]},tags:["Studio"],createdAt:now-864e5,updatedAt:now-108e5,pinned:false,locked:false,deletedAt:null},
 {id:"n4",title:"Fiducia e pace",content:{text:"Geova mi guida con amore e mi dà ciò di cui ho bisogno. Nei momenti difficili posso pregare e ritrovare pace. Sl 23:1-3",highlights:[],bibleRefs:[{start:111,end:121,bookNumber:19,bookName:"Sl",chapter:23,verseSpec:"1-3"}],links:[],bolds:[],italics:[]},tags:["Preghiera"],createdAt:now-864e5,updatedAt:now-144e5,pinned:false,locked:false,deletedAt:null}],
-labels:["Adunanza","Preghiera","Studio"],theme:"light",lang:"it",sort:"updated",layout:"grid",textSize:"normal"};
-let S; try{S=JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){S=structuredClone(seed)}
-let view="notes",currentId=null,query="",labelQuery="",labelFilter=null,readTimer=null,readSecs=0,readPaused=false;
+labels:["Adunanza","Preghiera","Studio"],theme:"light",lang:"it",sort:"updated",layout:"grid",textSize:"normal",keepScreenOn:false,refStyle:"abbr",smartLists:true,jwLibrary:true};
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){S=structuredClone(seed)}
+S={...structuredClone(seed),...S};if(!Array.isArray(S.notes))S.notes=[];
+let view="notes",currentId=null,query="",labelQuery="",labelFilter=null;
+let draft=null,undoStack=[],redoStack=[],lastEditAt=0,groupStart=0,showPalette=false,findOpen=false,findIdx=-1;
+let readTimer=null,readSecs=0,readPaused=false,timerMode="stopwatch",timerTotal=0,wakeLock=null;
 const $=s=>document.querySelector(s),main=$("#main"),bottom=$("#bottom"),dlg=$("#dlg");
+const t=()=>STR[S.lang==="en"?"en":"it"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function save(){localStorage.setItem(KEY,JSON.stringify(S))}
-function applyTheme(){let t=S.theme;if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.body.dataset.theme=t;document.body.style.setProperty("--body-size",{small:"13.5px",normal:"15px",large:"18px",xlarge:"21px"}[S.textSize]||"15px")}
-function fmtDate(ts){return new Date(ts).toLocaleDateString("it-IT",{day:"numeric",month:"short"}).replace(".","")}
-function activeNotes(){let a=S.notes.filter(n=>!n.deletedAt);if(labelFilter)a=a.filter(n=>n.tags.includes(labelFilter));if(query){const q=query.toLowerCase();a=a.filter(n=>(n.title+" "+n.content.text+" "+n.tags.join(" ")).toLowerCase().includes(q))}a.sort((x,y)=> (y.pinned-x.pinned)||(S.sort==="title"?x.title.localeCompare(y.title):S.sort==="created"?y.createdAt-x.createdAt:y.updatedAt-x.updatedAt));return a}
-function nav(){bottom.innerHTML=`<nav>${[["notes","☰","Note"],["labels","🏷","Etichette"],["settings","⚙","Impostazioni"]].map(([v,i,l])=>`<button class="${view===v?"active":""}" onclick="go('${v}')"><span class="ic">${i}</span>${l}</button>`).join("")}</nav>`}
-window.go=v=>{view=v;labelFilter=null;render()};
-function render(){applyTheme();clearInterval(readTimer);if(view==="notes")renderNotes();else if(view==="labels")renderLabels();else if(view==="settings")renderSettings();else if(view==="editor")renderEditor();else if(view==="read")renderRead();else if(view==="trash")renderTrash()}
-function installBanner(){const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(standalone)return"";return `<div class="panel install"><h3>Installa su iPhone</h3><p>Apri questa pagina in Safari, tocca Condividi e poi “Aggiungi alla schermata Home”. Le note restano solo su questo dispositivo.</p></div>`}
-function renderNotes(){const notes=activeNotes();main.innerHTML=`
-<div class="topbar"><h1>Le mie note</h1><button class="iconbtn" title="Cestino" onclick="view='trash';render()">🗑</button><button class="primary" onclick="newNote()">Nuova nota</button></div>
-${installBanner()}
-<div class="search">🔍<input placeholder="Cerca nel testo o nei riferimenti…" value="${esc(query)}" oninput="query=this.value;renderNotesKeep(this)"></div>
-<div class="sortrow"><button class="sortchip" onclick="cycleSort()">⇅ Ordina: ${{updated:"Ultima modifica",created:"Data creazione",title:"Titolo"}[S.sort]}</button>
-<button class="sortchip" onclick="S.layout=S.layout==='grid'?'list':'grid';save();render()">${S.layout==="grid"?"☰ Lista":"▦ Griglia"}</button>
-${labelFilter?`<button class="chip" onclick="labelFilter=null;render()">#${esc(labelFilter)} ✕</button>`:""}</div>
-${notes.length?`<div class="grid ${S.layout}">${notes.map(n=>`<article class="card" onclick="openNote('${n.id}')">${n.pinned?'<span class="pin">📌</span>':""}<h3>${esc(n.title||"Senza titolo")}</h3><p>${esc(n.content.text.slice(0,180))}</p>${n.content.bibleRefs?.length?`<div class="ref">📖 ${esc(n.content.bibleRefs.map(r=>r.bookName+" "+r.chapter+(r.verseSpec?":"+r.verseSpec:"")).join(" · "))}</div>`:""}<div class="meta"><span>${esc(n.tags[0]||"")}</span><span>${fmtDate(n.updatedAt)}</span></div></article>`).join("")}</div>`:`<div class="empty">Nessuna nota.<br>Tocca “Nuova nota” per iniziare.</div>`}`;nav()}
-window.renderNotesKeep=el=>{const v=el.value,pos=el.selectionStart;renderNotes();const i=main.querySelector(".search input");i.focus();i.setSelectionRange(pos,pos)};
-window.cycleSort=()=>{S.sort=S.sort==="updated"?"created":S.sort==="created"?"title":"updated";save();render()};
-window.newNote=()=>{const n={id:"n"+Date.now(),title:"",content:{text:"",highlights:[],bibleRefs:[],links:[],bolds:[],italics:[]},tags:[],createdAt:Date.now(),updatedAt:Date.now(),pinned:false,locked:false,deletedAt:null};S.notes.unshift(n);currentId=n.id;view="editor";save();render()};
-window.openNote=id=>{currentId=id;view="read";render()};
+const clone=o=>structuredClone(o);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(msg){document.querySelector(".toast")?.remove();const d=document.createElement("div");d.className="toast";d.textContent=msg;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function applyTheme(){let th=S.theme;if(th==="system")th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.body.dataset.theme=th;const sizes={small:["13.5px","25px"],normal:["15px","28px"],large:["18px","32px"],xlarge:["21px","37px"]};const z=sizes[S.textSize]||sizes.normal;document.body.style.setProperty("--body-size",z[0]);document.body.style.setProperty("--body-lh",z[1]);document.documentElement.lang=S.lang}
+function fmtDate(ts){return new Date(ts).toLocaleDateString(S.lang==="en"?"en-GB":"it-IT",{day:"numeric",month:"short"}).replace(".","")}
+function bookAbbr(i){return S.lang==="en"?BOOKS[i][2]:BOOKS[i][0]}
+function bookName(i){return S.lang==="en"?BOOKS[i][3]:BOOKS[i][1]}
+function refLabel(r){const b=BOOKS[r.bookNumber-1];const name=S.refStyle==="full"&&b?(S.lang==="en"?b[3]:b[1]):r.bookName;return `${name} ${r.chapter}${r.verseSpec?":"+r.verseSpec:""}`}
+function refUrl(r){const v=(r.verseSpec||"").match(/\d+/);const verse=v?parseInt(v[0]):1;const p=String(r.bookNumber).padStart(2,"0")+String(r.chapter).padStart(3,"0")+String(verse).padStart(3,"0");return `https://www.jw.org/finder?srcid=jwlshare&wtlocale=${S.lang==="en"?"E":"I"}&prefer=lang&bible=${p}`}
 function cur(){return S.notes.find(n=>n.id===currentId)}
-function renderEditor(){const n=cur();if(!n){view="notes";return render()}
-main.innerHTML=`<div class="topbar"><button class="iconbtn" onclick="saveEditor(false);view='notes';render()">←</button><h1>Modifica nota</h1><button class="iconbtn" title="Cerca nella nota" onclick="findInNote()">🔍</button><button class="iconbtn" title="Anteprima" onclick="saveEditor(false);view='read';render()">👁</button><button class="link" onclick="saveEditor(true)">✓ Salva</button><button class="iconbtn" onclick="noteMenu(event)">⋮</button></div>
-<input id="editorTitle" placeholder="Titolo" value="${esc(n.title)}">
-<textarea id="editorBody" placeholder="Scrivi la tua nota…">${esc(n.content.text)}</textarea>
-<div class="tags">${n.tags.map(t=>`<span class="tag">#${esc(t)} <button onclick="removeTag('${esc(t)}')">✕</button></span>`).join("")}</div>
-<p class="small">Bozza salvata automaticamente su questo dispositivo.</p>`;
-bottom.innerHTML=`<div class="toolbar"><button onclick="undoHint()">↩</button><button onclick="undoHint()">↪</button><span style="flex:1"></span><button onclick="pickBook()">📖 Riferimento</button><button onclick="pickTag()">🏷 Etichetta</button></div>`;
-$("#editorTitle").oninput=$("#editorBody").oninput=()=>saveEditor(false,true)}
-window.saveEditor=(announce,quiet)=>{const n=cur();if(!n)return;const t=$("#editorTitle"),b=$("#editorBody");if(t)n.title=t.value;if(b)n.content.text=b.value;n.updatedAt=Date.now();save();if(announce){view="read";render()}};
-window.undoHint=()=>alert("Annulla/Ripeti: usa la tastiera di iOS (scuoti per annullare).");
-window.findInNote=()=>{const q=prompt("Cerca nella nota");if(!q)return;const b=$("#editorBody");const i=b.value.toLowerCase().indexOf(q.toLowerCase());if(i<0)alert("Non trovato");else{b.focus();b.setSelectionRange(i,i+q.length)}};
-window.removeTag=t=>{saveEditor(false);const n=cur();n.tags=n.tags.filter(x=>x!==t);save();render()};
-window.noteMenu=e=>{saveEditor(false);const n=cur();document.querySelector(".menu")?.remove();const m=document.createElement("div");m.className="menu";m.innerHTML=`
-<button onclick="togglePin()">${n.pinned?"Rimuovi fissaggio":"Fissa nota"}</button>
-<button onclick="toggleLock()">${n.locked?"Sblocca nota":"Blocca nota"}</button>
-<button onclick="shareNote()">Condividi</button>
-<button onclick="exportPdf()">Esporta PDF</button>
-<button onclick="deleteNote()" style="color:var(--error)">Sposta nel cestino</button>`;document.body.appendChild(m);setTimeout(()=>addEventListener("click",()=>m.remove(),{once:true}),10)};
-window.togglePin=()=>{const n=cur();n.pinned=!n.pinned;save();render()};
-window.toggleLock=()=>{const n=cur();n.locked=!n.locked;save();render()};
-window.deleteNote=()=>{const n=cur();n.deletedAt=Date.now();save();view="notes";render()};
-window.shareNote=async()=>{const n=cur();const text=n.title+"\n\n"+n.content.text;if(navigator.share)await navigator.share({title:n.title,text}).catch(()=>{});else{await navigator.clipboard.writeText(text);alert("Nota copiata")}};
-window.exportPdf=()=>{const n=cur();const w=open("","_blank");w.document.write(`<title>${esc(n.title)}</title><h1>${esc(n.title)}</h1><pre style="font-family:sans-serif;white-space:pre-wrap">${esc(n.content.text)}</pre><p>${n.tags.map(t=>"#"+esc(t)).join(" ")}</p>`);w.document.close();w.print()};
-window.pickBook=()=>{saveEditor(false);dlg.innerHTML=`<div class="dlghead"><h3>Seleziona un libro della Bibbia</h3><button class="link" onclick="dlg.close()">Chiudi</button></div>
-<div class="sect">SCRITTURE EBRAICO-ARAMAICHE</div><div class="books">${BOOKS.slice(0,39).map((b,i)=>`<button onclick="pickChapter(${i})">${b[0]}</button>`).join("")}</div>
-<div class="sect">SCRITTURE GRECHE CRISTIANE</div><div class="books">${BOOKS.slice(39).map((b,i)=>`<button onclick="pickChapter(${i+39})">${b[0]}</button>`).join("")}</div>`;dlg.showModal()};
-window.pickChapter=i=>{const b=BOOKS[i];dlg.innerHTML=`<div class="dlghead"><h3>${b[1]}</h3><button class="link" onclick="pickBook()">Indietro</button></div>
-<label class="small">Capitolo (1–${b[2]})</label><input id="chap" class="field" type="number" min="1" max="${b[2]}" value="1">
-<label class="small">Versetti (es. 1-3 oppure 6,7)</label><input id="vers" class="field" placeholder="Facoltativo">
-<button class="primary" style="width:100%" onclick="insertRef(${i})">Inserisci riferimento</button>`;$("#chap").focus()};
-window.insertRef=i=>{const b=BOOKS[i],chap=Math.min(b[2],Math.max(1,parseInt($("#chap").value)||1)),vers=$("#vers").value.trim();const label=`${b[0]} ${chap}${vers?":"+vers:""}`;const n=cur();const start=n.content.text? n.content.text.length+1:0;n.content.text=(n.content.text?n.content.text+" ":"")+label;n.content.bibleRefs=n.content.bibleRefs||[];n.content.bibleRefs.push({start,end:start+label.length,bookNumber:i+1,bookName:b[0],chapter:chap,verseSpec:vers||null});n.updatedAt=Date.now();save();dlg.close();render()};
-window.pickTag=()=>{saveEditor(false);dlg.innerHTML=`<div class="dlghead"><h3>Etichetta</h3><button class="link" onclick="dlg.close()">Chiudi</button></div>
-<div class="pills">${S.labels.map(l=>`<button class="pill" onclick="addTag('${esc(l)}')">#${esc(l)}</button>`).join("")}</div>
-<input id="newTag" class="field" placeholder="Nuova etichetta"><button class="primary" style="width:100%" onclick="addTag(document.querySelector('#newTag').value)">Aggiungi</button>`;dlg.showModal()};
-window.addTag=t=>{t=(t||"").trim();if(!t)return;if(!S.labels.some(l=>l.toLowerCase()===t.toLowerCase()))S.labels.push(t);const n=cur();if(!n.tags.includes(t))n.tags.push(t);save();dlg.close();render()};
-function renderRead(){const n=cur();if(!n){view="notes";return render()}readSecs=0;readPaused=false;
-let body=esc(n.content.text);
-(n.content.bibleRefs||[]).forEach(r=>{const label=`${r.bookName} ${r.chapter}${r.verseSpec?":"+r.verseSpec:""}`;const url=`https://www.jw.org/finder?srcid=jwlshare&wtlocale=I&prefer=lang&bible=${String(r.bookNumber).padStart(2,"0")}${String(r.chapter).padStart(3,"0")}001`;body=body.replace(esc(label),`<a class="bref" href="${url}" target="_blank" rel="noopener">📖 ${esc(label)}</a>`)});
-main.innerHTML=`<div class="topbar"><button class="iconbtn" onclick="view='notes';render()">←</button><h1>Nota</h1><button class="iconbtn" onclick="findRead()">🔍</button><button class="iconbtn" onclick="cycleTextSize()" title="Dimensione testo">T↕</button><button class="pill sel" onclick="view='editor';render()">✎ Modifica</button><button class="iconbtn" onclick="noteMenu(event)">⋮</button></div>
-<h2 style="margin:8px 2px 14px">${esc(n.title||"Senza titolo")}</h2><div class="readbody" id="readBody">${body||'<span class="small">Nota vuota</span>'}</div>
-<div class="tags">${n.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div>`;
-bottom.innerHTML=`<div class="readfoot"><span class="hint">Tocca il testo per modificarlo, o una scrittura per aprirla.</span><button class="timer" id="timerBtn" onclick="toggleTimer()">⏸ 00:00</button><button class="secondary" onclick="toggleLock();render()">${n.locked?"🔓 Sblocca":"🔒 Blocca"}</button></div>`;
-$("#readBody").onclick=e=>{if(e.target.tagName!=="A"&&!n.locked){view="editor";render()}};
-readTimer=setInterval(()=>{if(!readPaused){readSecs++;const b=$("#timerBtn");if(b)b.textContent=`⏸ ${String(Math.floor(readSecs/60)).padStart(2,"0")}:${String(readSecs%60).padStart(2,"0")}`}},1000)}
-window.toggleTimer=()=>{readPaused=!readPaused;$("#timerBtn").textContent=(readPaused?"▶ ":"⏸ ")+$("#timerBtn").textContent.slice(2)};
-window.findRead=()=>{const q=prompt("Cerca nella nota");if(q&&!cur().content.text.toLowerCase().includes(q.toLowerCase()))alert("Non trovato")};
-window.cycleTextSize=()=>{S.textSize={small:"normal",normal:"large",large:"xlarge",xlarge:"small"}[S.textSize];save();render()};
-function renderLabels(){const labels=S.labels.filter(l=>l.toLowerCase().includes(labelQuery.toLowerCase()));
-main.innerHTML=`<div class="topbar"><h1>Etichette</h1><button class="primary" onclick="newLabel()">Nuova etichetta</button></div>
-<div class="search">🔍<input placeholder="Cerca etichette…" value="${esc(labelQuery)}" oninput="labelQuery=this.value;const p=this.selectionStart;renderLabels();const i=main.querySelector('.search input');i.focus();i.setSelectionRange(p,p)"></div>
-${labels.map(l=>`<div class="labelrow"><button class="chip" onclick="labelFilter='${esc(l)}';view='notes';render()">${esc(l)}</button><span class="sp"></span><span class="small">${S.notes.filter(n=>!n.deletedAt&&n.tags.includes(l)).length}</span><button class="iconbtn" onclick="labelFilter='${esc(l)}';view='notes';render()">🔍</button><button class="iconbtn" onclick="renameLabel('${esc(l)}')">✎</button><button class="iconbtn" style="color:var(--error)" onclick="deleteLabel('${esc(l)}')">🗑</button></div>`).join("")||'<div class="empty">Nessuna etichetta.</div>'}`;nav()}
-window.newLabel=()=>{const l=prompt("Nome etichetta");if(l?.trim()&&!S.labels.includes(l.trim())){S.labels.push(l.trim());save();render()}};
-window.renameLabel=l=>{const v=prompt("Rinomina etichetta",l);if(!v?.trim())return;S.labels=S.labels.map(x=>x===l?v.trim():x);S.notes.forEach(n=>n.tags=n.tags.map(x=>x===l?v.trim():x));save();render()};
-window.deleteLabel=l=>{if(!confirm(`Eliminare l’etichetta “${l}”? Le note restano.`))return;S.labels=S.labels.filter(x=>x!==l);S.notes.forEach(n=>n.tags=n.tags.filter(x=>x!==l));save();render()};
-function renderTrash(){const notes=S.notes.filter(n=>n.deletedAt);
-main.innerHTML=`<div class="topbar"><button class="iconbtn" onclick="view='notes';render()">←</button><h1>Cestino</h1></div><p class="small">Le note eliminate vengono rimosse automaticamente dopo 30 giorni.</p>
-${notes.map(n=>`<div class="labelrow"><span class="sp"><b>${esc(n.title||"Senza titolo")}</b><br><span class="small">${fmtDate(n.deletedAt)}</span></span><button class="secondary" onclick="restoreNote('${n.id}')">Ripristina</button><button class="iconbtn" style="color:var(--error)" onclick="purgeNote('${n.id}')">🗑</button></div>`).join("")||'<div class="empty">Cestino vuoto.</div>'}`;nav()}
+function activeNotes(){let a=S.notes.filter(n=>!n.deletedAt);if(labelFilter)a=a.filter(n=>n.tags.includes(labelFilter));if(query){const q=query.toLowerCase();a=a.filter(n=>(n.title+" "+n.content.text+" "+n.tags.join(" ")).toLowerCase().includes(q))}a.sort((x,y)=>(y.pinned-x.pinned)||(S.sort==="title"?x.title.localeCompare(y.title):S.sort==="created"?y.createdAt-x.createdAt:y.updatedAt-x.updatedAt));return a}
+function nav(){const L=t();bottom.innerHTML=`<nav>${[["notes","☰",L.navNotes],["labels","🏷",L.navLabels],["settings","⚙",L.navSettings]].map(([v,i,l])=>`<button class="${view===v?"active":""}" onclick="go('${v}')"><span class="ic">${i}</span>${l}</button>`).join("")}</nav>`}
+window.go=v=>{view=v;labelFilter=null;render()};
+function render(){applyTheme();clearInterval(readTimer);if(wakeLock&&view!=="read"){wakeLock.release().catch(()=>{});wakeLock=null}
+if(view==="notes")renderNotes();else if(view==="labels")renderLabels();else if(view==="settings")renderSettings();else if(view==="editor")renderEditor();else if(view==="read")renderRead();else if(view==="trash")renderTrash()}
+/* ---- rich rendering from Android spans ---- */
+function richHtml(content,forRead){
+ const text=content.text||"";const pts=new Set([0,text.length]);
+ const collect=a=>(a||[]).forEach(s=>{pts.add(Math.max(0,Math.min(text.length,s.start)));pts.add(Math.max(0,Math.min(text.length,s.end)))});
+ collect(content.highlights);collect(content.bolds);collect(content.italics);collect(content.links);collect(content.bibleRefs);
+ const sorted=[...pts].sort((a,b)=>a-b);let html="";
+ for(let i=0;i<sorted.length-1;i++){const a=sorted[i],b=sorted[i+1];if(a>=b)continue;const seg=text.slice(a,b);const mid=(a+b)/2;
+  const hl=(content.highlights||[]).find(s=>mid>=s.start&&mid<s.end);
+  const bold=(content.bolds||[]).some(s=>mid>=s.start&&mid<s.end);
+  const ital=(content.italics||[]).some(s=>mid>=s.start&&mid<s.end);
+  const link=(content.links||[]).find(s=>mid>=s.start&&mid<s.end);
+  const ref=(content.bibleRefs||[]).find(s=>mid>=s.start&&mid<s.end);
+  let inner=esc(seg);
+  if(forRead&&ref&&a===ref.start)inner=esc(refLabel(ref));else if(forRead&&ref&&a>ref.start)inner="";
+  if(bold)inner=`<b>${inner}</b>`;if(ital)inner=`<i>${inner}</i>`;
+  if(hl)inner=`<span class="hl-${esc(hl.color)}">${inner}</span>`;
+  if(ref)inner=forRead?`<a class="bref" href="${refUrl(ref)}" target="_blank" rel="noopener">📖 ${inner}</a>`:`<span class="bref">${inner}</span>`;
+  else if(link)inner=forRead?`<a class="nlink" href="${esc(link.url)}" target="_blank" rel="noopener">${inner}</a>`:`<span class="nlink">${inner}</span>`;
+  html+=inner}
+ return html}
+function adjustSpans(content,oldText,newText){
+ let p=0;while(p<oldText.length&&p<newText.length&&oldText[p]===newText[p])p++;
+ let so=oldText.length,sn=newText.length;while(so>p&&sn>p&&oldText[so-1]===newText[sn-1]){so--;sn--}
+ const delta=newText.length-oldText.length;
+ const adj=s=>{let{start,end}=s;
+  if(end<=p)return s;
+  if(start>=so){start+=delta;end+=delta}
+  else{start=Math.min(start,p);end=Math.max(start,end+delta);if(end>sn&&start<p)end=Math.max(end,sn)}
+  start=Math.max(0,Math.min(newText.length,start));end=Math.max(start,Math.min(newText.length,end));
+  return{...s,start,end}};
+ for(const k of["highlights","bibleRefs","links","bolds","italics"])content[k]=(content[k]||[]).map(adj).filter(s=>s.end>s.start);
+ content.text=newText}
+function mergeSpans(list){list.sort((a,b)=>a.start-b.start);const out=[];for(const s of list){const last=out[out.length-1];if(last&&s.start<=last.end)last.end=Math.max(last.end,s.end);else out.push({...s})}return out}
+function subtractSpan(list,a,b){const out=[];for(const s of list){if(s.end<=a||s.start>=b){out.push(s);continue}if(s.start<a)out.push({...s,end:a});if(s.end>b)out.push({...s,start:b})}return out.filter(s=>s.end>s.start)}
+/* ---- home / labels / trash ---- */
+function installBanner(){const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(standalone)return"";const L=t();return `<div class="panel"><h3>${L.installTitle}</h3><p>${L.installBody}</p></div>`}
+function renderNotes(){const L=t(),notes=activeNotes();main.innerHTML=`
+<div class="topbar"><h1>${L.home}</h1><button class="iconbtn" title="${L.trash}" onclick="view='trash';render()">🗑</button><button class="primary" onclick="newNote()">${L.newNote}</button></div>
+${installBanner()}
+<div class="search">🔍<input placeholder="${L.searchPh}" value="${esc(query)}" oninput="query=this.value;keepFocus(()=>renderNotes(),this)"></div>
+<div class="sortrow"><button class="sortchip" onclick="cycleSort()">⇅ ${L.sort}: ${{updated:L.sortUpdated,created:L.sortCreated,title:L.sortTitle}[S.sort]}</button>
+<button class="sortchip" onclick="S.layout=S.layout==='grid'?'list':'grid';save();render()">${S.layout==="grid"?"☰ "+L.list:"▦ "+L.grid}</button>
+${labelFilter?`<button class="chip" onclick="labelFilter=null;render()">#${esc(labelFilter)} ✕</button>`:""}</div>
+${notes.length?`<div class="grid ${S.layout}">${notes.map(n=>`<article class="card" onclick="openNote('${n.id}')">${n.pinned?'<span class="pin">📌</span>':""}<h3>${esc(n.title||L.untitled)}</h3><p>${esc(n.content.text.slice(0,180))}</p>${n.content.bibleRefs?.length?`<div class="ref">📖 ${esc(n.content.bibleRefs.map(refLabel).join(" · "))}</div>`:""}<div class="meta"><span>${esc(n.tags[0]||"")}</span><span>${fmtDate(n.updatedAt)}</span></div></article>`).join("")}</div>`:`<div class="empty">${L.empty}</div>`}`;nav()}
+window.keepFocus=(fn,el)=>{const pos=el.selectionStart;fn();const i=main.querySelector(".search input");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}};
+window.cycleSort=()=>{S.sort=S.sort==="updated"?"created":S.sort==="created"?"title":"updated";save();render()};
+window.newNote=()=>{const n={id:"n"+Date.now(),title:"",content:{text:"",highlights:[],bibleRefs:[],links:[],bolds:[],italics:[]},tags:[],createdAt:Date.now(),updatedAt:Date.now(),pinned:false,locked:false,deletedAt:null};S.notes.unshift(n);currentId=n.id;save();openEditor()};
+window.openNote=id=>{currentId=id;view="read";render()};
+function renderLabels(){const L=t(),labels=S.labels.filter(l=>l.toLowerCase().includes(labelQuery.toLowerCase()));
+main.innerHTML=`<div class="topbar"><h1>${L.labels}</h1><button class="primary" onclick="newLabel()">${L.newLabel}</button></div>
+<div class="search">🔍<input placeholder="${L.labelsPh}" value="${esc(labelQuery)}" oninput="labelQuery=this.value;keepFocus(()=>renderLabels(),this)"></div>
+${labels.map(l=>`<div class="labelrow"><button class="chip" onclick="labelFilter='${esc(l)}';view='notes';render()">${esc(l)}</button><span class="sp"></span><span class="small">${S.notes.filter(n=>!n.deletedAt&&n.tags.includes(l)).length}</span><button class="iconbtn" title="${L.filter}" onclick="labelFilter='${esc(l)}';view='notes';render()">🔍</button><button class="iconbtn" title="${L.rename}" onclick="renameLabel('${esc(l)}')">✎</button><button class="iconbtn" title="${L.del}" style="color:var(--error)" onclick="deleteLabel('${esc(l)}')">🗑</button></div>`).join("")||`<div class="empty">${L.labelsEmpty}</div>`}`;nav()}
+window.newLabel=()=>{const L=t(),l=prompt(L.newLabelQ);if(!l?.trim())return;if(S.labels.some(x=>x.toLowerCase()===l.trim().toLowerCase()))return toast(L.labelExists);S.labels.push(l.trim());save();render()};
+window.renameLabel=l=>{const L=t(),v=prompt(L.renameQ,l);if(!v?.trim())return;if(S.labels.some(x=>x!==l&&x.toLowerCase()===v.trim().toLowerCase()))return toast(L.labelExists);S.labels=S.labels.map(x=>x===l?v.trim():x);S.notes.forEach(n=>n.tags=n.tags.map(x=>x===l?v.trim():x));save();render()};
+window.deleteLabel=l=>{const L=t();if(!confirm(L.delLabelBody(l)))return;S.labels=S.labels.filter(x=>x!==l);S.notes.forEach(n=>n.tags=n.tags.filter(x=>x!==l));save();render()};
+function renderTrash(){const L=t(),notes=S.notes.filter(n=>n.deletedAt);
+main.innerHTML=`<div class="topbar"><button class="iconbtn" onclick="view='notes';render()">←</button><h1>${L.trash}</h1>${notes.length?`<button class="link" style="color:var(--error)" onclick="emptyTrash()">${L.emptyTrash}</button>`:""}</div><p class="small">${L.trashNotice}</p>
+${notes.map(n=>{const days=Math.max(0,30-Math.floor((Date.now()-n.deletedAt)/864e5));return `<div class="labelrow"><span class="sp"><b>${esc(n.title||L.untitled)}</b><br><span class="small">${fmtDate(n.deletedAt)} · ${L.daysLeft(days)}</span></span><button class="secondary" onclick="restoreNote('${n.id}')">${L.restore}</button><button class="iconbtn" title="${L.delForever}" style="color:var(--error)" onclick="purgeNote('${n.id}')">🗑</button></div>`}).join("")||`<div class="empty">${L.trashEmpty}</div>`}`;nav()}
 window.restoreNote=id=>{S.notes.find(n=>n.id===id).deletedAt=null;save();render()};
-window.purgeNote=id=>{if(confirm("Eliminare definitivamente?")){S.notes=S.notes.filter(n=>n.id!==id);save();render()}};
-function renderSettings(){main.innerHTML=`<div class="topbar"><h1>Impostazioni</h1></div>
-<div class="panel"><h3>Tema</h3><p>Scegli lo stile dell’app.</p><div class="pills">${[["light","○ Chiaro"],["dark","● Scuro"],["sepia","● Seppia"],["blue","● Blu"],["system","◐ Sistema"]].map(([v,l])=>`<button class="pill ${S.theme===v?"sel":""}" onclick="S.theme='${v}';save();render()">${l}</button>`).join("")}</div></div>
-<div class="panel"><h3>Lingua</h3><p>Scegli la tua lingua.</p><div class="pills"><button class="pill ${S.lang==="it"?"sel":""}" onclick="S.lang='it';save();render()">🇮🇹 IT</button><button class="pill ${S.lang==="en"?"sel":""}" onclick="S.lang='en';save();render();alert('English interface: coming with the next update. Notes and data are unchanged.')">🇬🇧 EN</button></div></div>
-<div class="panel"><h3>Dimensione testo</h3><p>Per lettura ed editor.</p><div class="pills">${[["small","Piccola"],["normal","Normale"],["large","Grande"],["xlarge","Molto grande"]].map(([v,l])=>`<button class="pill ${S.textSize===v?"sel":""}" onclick="S.textSize='${v}';save();render()">${l}</button>`).join("")}</div></div>
-<div class="panel"><h3>Esporta / importa note</h3><p>Salva un backup delle tue note o ripristinalo da file. Formato compatibile con Bible Notes Android.</p><div class="rowbtns"><button class="secondary" onclick="document.querySelector('#imp').click()">⬇ Importa</button><button class="primary" onclick="exportBackup()">⬆ Esporta</button></div><input id="imp" type="file" accept="application/json" class="hidden" onchange="importBackup(this)"></div>
-<div class="panel"><h3>💙 Sostieni Bible Notes</h3><p>L’app resta completamente gratuita e sbloccata. Se ti è utile, puoi offrire un contributo facoltativo.</p><div class="pills"><button class="pill" disabled>☕ Offri un caffè · Presto</button><button class="pill" disabled>🍽 Sostegno standard · Presto</button><button class="pill" disabled>♥ Sostegno speciale · Presto</button></div></div>
-<div class="panel"><h3>Privacy</h3><p>Nessun account, nessuna pubblicità, nessun tracciamento. Le note sono salvate solo su questo dispositivo.</p><p class="small">Bible Notes by Informatic Point · Versione iPhone (PWA) 1.0</p></div>`;nav()}
-window.exportBackup=()=>{const payload={version:2,exportedAt:Date.now(),notes:S.notes.filter(n=>!n.deletedAt),allLabels:S.labels};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));a.download="Bible Notes backup.json";a.click();URL.revokeObjectURL(a.href)};
-window.importBackup=async input=>{const f=input.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.notes))throw 0;const replace=confirm("OK = sostituisci tutte le note. Annulla = unisci al backup attuale.");if(replace){S.notes=d.notes;S.labels=d.allLabels||[]}else{const ids=new Set(S.notes.map(n=>n.id));d.notes.forEach(n=>{if(!ids.has(n.id))S.notes.push(n)});S.labels=[...new Set([...S.labels,...(d.allLabels||[])])]}save();alert("Importazione completata");view="notes";render()}catch(e){alert("File di backup non valido")}};
+window.purgeNote=id=>{if(confirm(t().delForeverQ)){S.notes=S.notes.filter(n=>n.id!==id);save();render()}};
+window.emptyTrash=()=>{if(confirm(t().emptyTrashQ)){S.notes=S.notes.filter(n=>!n.deletedAt);save();render()}};
+/* ---- editor (parità Android) ---- */
+function openEditor(){const n=cur();if(!n)return;draft={title:n.title,content:clone(n.content),tags:[...n.tags]};undoStack=[];redoStack=[];showPalette=false;findOpen=false;view="editor";render()}
+window.openEditor=openEditor;
+function snapshot(){const sel=editorSelection();return{title:draft.title,content:clone(draft.content),tags:[...draft.tags],sel}}
+function recordUndo(discrete){const nowMs=Date.now();redoStack=[];
+ if(!discrete&&nowMs-lastEditAt<700&&nowMs-groupStart<4000){lastEditAt=nowMs;return}
+ undoStack.push(snapshot());if(undoStack.length>60)undoStack.shift();groupStart=nowMs;lastEditAt=nowMs}
+function applySnapshot(s){draft={title:s.title,content:clone(s.content),tags:[...s.tags]};persistDraft();renderEditor();restoreSelection(s.sel)}
+window.doUndo=()=>{if(!undoStack.length)return;redoStack.push(snapshot());applySnapshot(undoStack.pop())};
+window.doRedo=()=>{if(!redoStack.length)return;undoStack.push(snapshot());applySnapshot(redoStack.pop())};
+function persistDraft(){const n=cur();if(!n||!draft)return;n.title=draft.title;n.content=clone(draft.content);n.tags=[...draft.tags];n.updatedAt=Date.now();save()}
+function editorEl(){return $("#editorBody")}
+function textNodes(el){const out=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let nd;while(nd=w.nextNode())out.push(nd);return out}
+function offsetOf(el,node,off){let total=0;for(const nd of textNodes(el)){if(nd===node)return total+off;total+=nd.textContent.length}return total}
+function editorSelection(){const el=editorEl();if(!el)return null;const sel=getSelection();if(!sel.rangeCount||!el.contains(sel.anchorNode))return null;
+ const a=offsetOf(el,sel.anchorNode,sel.anchorOffset),b=offsetOf(el,sel.focusNode,sel.focusOffset);
+ return{start:Math.min(a,b),end:Math.max(a,b)}}
+function restoreSelection(sel){const el=editorEl();if(!el||!sel)return;el.focus();
+ const place=pos=>{let total=0;for(const nd of textNodes(el)){if(pos<=total+nd.textContent.length)return[nd,pos-total];total+=nd.textContent.length}
+  const nodes=textNodes(el);return nodes.length?[nodes[nodes.length-1],nodes[nodes.length-1].textContent.length]:[el,0]};
+ const[a,ao]=place(sel.start),[b,bo]=place(sel.end);const r=document.createRange();r.setStart(a,ao);r.setEnd(b,bo);
+ const s=getSelection();s.removeAllRanges();s.addRange(r)}
+function detectedRefs(){const text=draft.content.text;const found=[];
+ const names=[];BOOKS.forEach((b,i)=>{names.push([b[0],i],[b[1],i],[b[2],i],[b[3],i])});
+ names.sort((x,y)=>y[0].length-x[0].length);
+ const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ const re=new RegExp("(^|[^\\p{L}\\d])("+names.map(n=>escRe(n[0])).join("|")+")\\s+(\\d{1,3})(?::(\\d+(?:\\s*[-,]\\s*\\d+)*))?","gu");
+ let m;while(m=re.exec(text)){const name=m[2],start=m.index+m[1].length,end=m.index+m[0].length;
+  const idx=names.find(n=>n[0]===name)[1];const chapter=parseInt(m[3]);
+  if(chapter<1||chapter>BOOKS[idx][4])continue;
+  if((draft.content.bibleRefs||[]).some(r=>start<r.end&&end>r.start))continue;
+  found.push({start,end,bookNumber:idx+1,bookName:bookAbbr(idx),chapter,verseSpec:m[4]?m[4].replace(/\s+/g,""):null})}
+ return found}
+function renderEditor(){const L=t(),n=cur();if(!n){view="notes";return render()}
+ if(!draft||draft._id!==n.id){draft={title:n.title,content:clone(n.content),tags:[...n.tags],_id:n.id}}
+ const refs=detectedRefs();
+ main.innerHTML=`<div class="topbar"><button class="iconbtn" onclick="persistDraft();view='notes';render()">←</button><h1>${L.editTitle}</h1><button class="iconbtn" title="${L.find}" onclick="findOpen=!findOpen;renderEditor();if(findOpen)$('#findInput')?.focus()">🔍</button><button class="iconbtn" title="${L.readTitle}" onclick="persistDraft();view='read';render()">👁</button><button class="link" onclick="persistDraft();toast(t().noteSaved);view='read';render()">✓ ${L.save}</button><button class="iconbtn" onclick="noteMenu(event)">⋮</button></div>
+ ${findOpen?`<div class="findbar">🔍<input id="findInput" placeholder="${L.findPh}" onkeydown="if(event.key==='Enter')findStep(1)"><button class="iconbtn" onclick="findStep(-1)">↑</button><button class="iconbtn" onclick="findStep(1)">↓</button><button class="iconbtn" onclick="findOpen=false;renderEditor()">✕</button></div>`:""}
+ ${refs.length?`<div class="banner"><span class="sp">${L.convertPrefix} ${esc(draft.content.text.slice(refs[0].start,refs[0].end))}</span><button class="link" onclick="convertRefs()">${L.convertAll(refs.length)}</button></div>`:""}
+ <input id="editorTitle" placeholder="${L.titlePh}" value="${esc(draft.title)}">
+ <div id="editorBody" contenteditable="true" data-ph="${esc(L.bodyPh)}" spellcheck="true">${richHtml(draft.content,false)}</div>
+ <div class="tags">${draft.tags.map(tg=>`<span class="tag">#${esc(tg)} <button onclick="removeTag('${esc(tg)}')">✕</button></span>`).join("")}</div>
+ <p class="small">✓ ${L.saved}</p>`;
+ renderToolbar();
+ const titleEl=$("#editorTitle"),body=editorEl();
+ titleEl.oninput=()=>{recordUndo(false);draft.title=titleEl.value;persistDraft();refreshToolbar()};
+ body.addEventListener("beforeinput",e=>{if(e.inputType==="insertParagraph"){e.preventDefault();insertPlainText("\n")}});
+ body.addEventListener("keydown",e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?doRedo():doUndo()}
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="b"){e.preventDefault();toggleFormat("bolds")}
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="i"){e.preventDefault();toggleFormat("italics")}});
+ body.addEventListener("paste",e=>{e.preventDefault();insertPlainText((e.clipboardData||window.clipboardData).getData("text/plain"))});
+ body.addEventListener("input",onEditorInput);
+ document.onselectionchange=()=>{if(view==="editor")refreshToolbar()}}
+function renderToolbar(){const L=t();
+ if(showPalette){bottom.innerHTML=`<div class="toolbar"><button onclick="showPalette=false;renderToolbar()">←</button>
+ ${Object.keys(HL).map(c=>`<button class="dot" title="${c}" style="background:${HL[c]}" onclick="applyHighlight('${c}')"></button>`).join("")}
+ <button title="${L.clearHl}" onclick="applyHighlight(null)">⌫</button></div>`;return}
+ bottom.innerHTML=`<div class="toolbar" id="fmtbar">
+ <button id="tbUndo" title="${L.undo}" onclick="doUndo()" ${undoStack.length?"":"disabled"}>↩</button>
+ <button id="tbRedo" title="${L.redo}" onclick="doRedo()" ${redoStack.length?"":"disabled"}>↪</button><span class="sep"></span>
+ <button id="tbBold" title="${L.bold}" onclick="toggleFormat('bolds')"><b>B</b></button>
+ <button id="tbItalic" title="${L.italic}" onclick="toggleFormat('italics')"><i>I</i></button>
+ <button title="${L.hlColors}" onclick="showPalette=true;renderToolbar()">🖍</button>
+ <button title="${L.addLink}" onclick="addLink()">🔗</button>
+ <button id="tbConvert" title="${L.convert}" class="hidden" onclick="convertSelectionRef()">📖✓</button><span class="sep"></span>
+ <button onclick="pickBook()">📖 ${L.reference}</button>
+ <button onclick="pickTag()">🏷 ${L.label}</button></div>`;refreshToolbar()}
+function refreshToolbar(){const sel=editorSelection();const u=$("#tbUndo"),r=$("#tbRedo");
+ if(u)u.disabled=!undoStack.length;if(r)r.disabled=!redoStack.length;
+ const inside=key=>sel&&sel.end>sel.start&&(draft.content[key]||[]).some(s=>sel.start>=s.start&&sel.end<=s.end);
+ $("#tbBold")?.classList.toggle("sel",!!inside("bolds"));
+ $("#tbItalic")?.classList.toggle("sel",!!inside("italics"));
+ const conv=$("#tbConvert");if(conv&&sel){const hit=detectedRefs().some(x=>sel.start< x.end&&sel.end>x.start);conv.classList.toggle("hidden",!hit)}}
+function onEditorInput(){const body=editorEl();let newText=body.textContent.replace(/\u00a0/g," ");
+ const sel=editorSelection();const oldText=draft.content.text;
+ if(newText===oldText)return;
+ recordUndo(false);
+ let transformed=null;
+ if(S.smartLists)transformed=smartListTransform(oldText,newText,sel);
+ adjustSpans(draft.content,oldText,newText);
+ if(transformed){adjustSpans(draft.content,newText,transformed.text);persistDraft();body.innerHTML=richHtml(draft.content,false);restoreSelection({start:transformed.cursor,end:transformed.cursor})}
+ else persistDraft();
+ refreshToolbar();
+ if(detectedRefs().length&&!document.querySelector(".banner")){const s=editorSelection();renderEditor();restoreSelection(s)}}
+function smartListTransform(oldText,newText,sel){
+ if(!sel||sel.start!==sel.end)return null;const cursor=sel.start;
+ if(newText.length!==oldText.length+1)return null;
+ const ins=cursor-1;if(ins<0)return null;const ch=newText[ins];
+ const lineStart=newText.lastIndexOf("\n",ins-1)+1;
+ if(ch===" "){const prefix=newText.slice(lineStart,ins);const m=prefix.match(/^([ \t]*)([-*])$/);
+  if(m){const marker=lineStart+m[1].length;return{text:newText.slice(0,marker)+"•"+newText.slice(marker+1),cursor}}}
+ if(ch==="\n"){const before=newText.slice(lineStart,ins);const afterEnd=newText.indexOf("\n",cursor);const after=newText.slice(cursor,afterEnd<0?newText.length:afterEnd);
+  let m=before.match(/^([ \t]*)([•\-*]) (.*)$/);
+  if(m){if(!m[3].trim()&&!after.trim())return{text:newText.slice(0,lineStart)+newText.slice(cursor),cursor:lineStart};
+   const marker=m[1]+m[2]+" ";return{text:newText.slice(0,cursor)+marker+newText.slice(cursor),cursor:cursor+marker.length}}
+  m=before.match(/^([ \t]*)(\d+)([.)]) (.*)$/);
+  if(m){if(!m[4].trim()&&!after.trim())return{text:newText.slice(0,lineStart)+newText.slice(cursor),cursor:lineStart};
+   const marker=m[1]+(parseInt(m[2])+1)+m[3]+" ";return{text:newText.slice(0,cursor)+marker+newText.slice(cursor),cursor:cursor+marker.length}}}
+ return null}
+function insertPlainText(txt){const body=editorEl();body.focus();
+ if(!document.execCommand("insertText",false,txt)){const sel=editorSelection()||{start:draft.content.text.length,end:draft.content.text.length};
+  recordUndo(true);const old=draft.content.text;const nt=old.slice(0,sel.start)+txt+old.slice(sel.end);
+  adjustSpans(draft.content,old,nt);persistDraft();body.innerHTML=richHtml(draft.content,false);
+  restoreSelection({start:sel.start+txt.length,end:sel.start+txt.length})}}
+function rerenderBody(sel){const body=editorEl();body.innerHTML=richHtml(draft.content,false);persistDraft();restoreSelection(sel);refreshToolbar()}
+window.toggleFormat=key=>{const sel=editorSelection();if(!sel||sel.end<=sel.start)return toast(t().selectFirst);
+ recordUndo(true);const list=draft.content[key]||[];
+ const fully=list.some(s=>sel.start>=s.start&&sel.end<=s.end);
+ draft.content[key]=fully?subtractSpan(list,sel.start,sel.end):mergeSpans([...subtractSpan(list,sel.start,sel.end),{start:sel.start,end:sel.end}]);
+ rerenderBody(sel)};
+window.applyHighlight=color=>{const sel=editorSelection();showPalette=false;
+ if(!sel||sel.end<=sel.start){renderToolbar();return toast(t().selectFirst)}
+ recordUndo(true);let list=subtractSpan(draft.content.highlights||[],sel.start,sel.end);
+ if(color)list.push({start:sel.start,end:sel.end,color});
+ draft.content.highlights=list.sort((a,b)=>a.start-b.start);renderToolbar();rerenderBody(sel)};
+window.addLink=()=>{const L=t();let sel=editorSelection()||{start:draft.content.text.length,end:draft.content.text.length};
+ const existing=(draft.content.links||[]).find(s=>sel.start>=s.start&&sel.end<=s.end&&sel.end>sel.start);
+ dlg.innerHTML=`<div class="dlghead"><h3>${existing?L.editLink:L.addLink}</h3><button class="link" onclick="dlg.close()">${L.close}</button></div>
+ <label class="small">${L.linkUrl}</label><input id="linkUrl" class="field" placeholder="https://…" value="${esc(existing?.url||"")}">
+ ${sel.end<=sel.start?`<label class="small">${L.linkText}</label><input id="linkText" class="field">`:""}
+ <button class="primary" style="width:100%" onclick="saveLink(${sel.start},${sel.end})">${L.insert}</button>
+ ${existing?`<button class="link" style="color:var(--error);width:100%" onclick="removeLink(${existing.start},${existing.end})">${L.removeLink}</button>`:""}`;
+ dlg.showModal();$("#linkUrl").focus()};
+window.saveLink=(a,b)=>{const L=t();let url=$("#linkUrl").value.trim();
+ if(/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(url))url="mailto:"+url;
+ else if(/^\+?[\d\s()-]{6,}$/.test(url))url="tel:"+url.replace(/[\s()-]/g,"");
+ else if(!/^[a-z][a-z0-9+.-]*:/i.test(url))url="https://"+url;
+ try{new URL(url)}catch(e){return toast(L.invalidUrl)}
+ recordUndo(true);dlg.close();
+ if(b<=a){const txt=($("#linkText")?.value.trim())||url;const old=draft.content.text;
+  adjustSpans(draft.content,old,old.slice(0,a)+txt+old.slice(a));b=a+txt.length}
+ draft.content.links=[...subtractSpan(draft.content.links||[],a,b),{start:a,end:b,url}];
+ renderEditor();restoreSelection({start:a,end:b})};
+window.removeLink=(a,b)=>{recordUndo(true);draft.content.links=subtractSpan(draft.content.links||[],a,b);dlg.close();renderEditor()};
+window.convertRefs=()=>{const refs=detectedRefs();if(!refs.length)return;recordUndo(true);
+ draft.content.bibleRefs=[...(draft.content.bibleRefs||[]),...refs].sort((x,y)=>x.start-y.start);
+ const sel=editorSelection();renderEditor();restoreSelection(sel)};
+window.convertSelectionRef=()=>{const sel=editorSelection();if(!sel)return;
+ const hit=detectedRefs().find(x=>sel.start<x.end&&sel.end>x.start);if(!hit)return;
+ recordUndo(true);draft.content.bibleRefs=[...(draft.content.bibleRefs||[]),hit].sort((x,y)=>x.start-y.start);
+ renderEditor();restoreSelection(sel)};
+window.findStep=dir=>{const q=$("#findInput")?.value;if(!q)return;const text=draft.content.text.toLowerCase(),needle=q.toLowerCase();
+ const hits=[];let i=0;while((i=text.indexOf(needle,i))>=0){hits.push(i);i+=needle.length}
+ if(!hits.length)return toast("0");findIdx=((findIdx+dir)%hits.length+hits.length)%hits.length;
+ restoreSelection({start:hits[findIdx],end:hits[findIdx]+needle.length})};
+window.removeTag=tg=>{recordUndo(true);draft.tags=draft.tags.filter(x=>x!==tg);persistDraft();renderEditor()};
+window.pickBook=()=>{const L=t();dlg.innerHTML=`<div class="dlghead"><h3>${L.selectBook}</h3><button class="link" onclick="dlg.close()">${L.close}</button></div>
+<div class="sect">${L.hebrew.toUpperCase()}</div><div class="books">${BOOKS.slice(0,39).map((b,i)=>`<button onclick="pickChapter(${i})">${bookAbbr(i)}</button>`).join("")}</div>
+<div class="sect">${L.greek.toUpperCase()}</div><div class="books">${BOOKS.slice(39).map((b,i)=>`<button onclick="pickChapter(${i+39})">${bookAbbr(i+39)}</button>`).join("")}</div>`;dlg.showModal()};
+window.pickChapter=i=>{const L=t();dlg.innerHTML=`<div class="dlghead"><h3>${bookName(i)}</h3><button class="link" onclick="pickBook()">${L.back}</button></div>
+<label class="small">${L.chapter} (1–${BOOKS[i][4]})</label><input id="chap" class="field" type="number" min="1" max="${BOOKS[i][4]}" value="1">
+<label class="small">${L.verse}</label><input id="vers" class="field" placeholder="${L.versePh}">
+<button class="primary" style="width:100%" onclick="insertRef(${i})">${L.insert}</button>`;$("#chap").focus()};
+window.insertRef=i=>{const chap=Math.min(BOOKS[i][4],Math.max(1,parseInt($("#chap").value)||1)),vers=$("#vers").value.trim().replace(/\s+/g,"");
+ const label=`${bookAbbr(i)} ${chap}${vers?":"+vers:""}`;dlg.close();recordUndo(true);
+ const sel=editorSelection()||{start:draft.content.text.length,end:draft.content.text.length};
+ const old=draft.content.text;const nt=old.slice(0,sel.start)+label+old.slice(sel.end);
+ adjustSpans(draft.content,old,nt);
+ draft.content.bibleRefs=[...(draft.content.bibleRefs||[]),{start:sel.start,end:sel.start+label.length,bookNumber:i+1,bookName:bookAbbr(i),chapter:chap,verseSpec:vers||null}].sort((x,y)=>x.start-y.start);
+ renderEditor();restoreSelection({start:sel.start+label.length,end:sel.start+label.length})};
+window.pickTag=()=>{const L=t();dlg.innerHTML=`<div class="dlghead"><h3>${L.label}</h3><button class="link" onclick="dlg.close()">${L.close}</button></div>
+<div class="pills">${S.labels.map(l=>`<button class="pill ${draft.tags.includes(l)?"sel":""}" onclick="addTag('${esc(l)}')">#${esc(l)}</button>`).join("")}</div>
+<input id="newTag" class="field" placeholder="${L.addTagPh}" onkeydown="if(event.key==='Enter')addTag(this.value)"><button class="primary" style="width:100%" onclick="addTag(document.querySelector('#newTag').value)">${L.insert}</button>`;dlg.showModal()};
+window.addTag=tg=>{tg=(tg||"").trim();if(!tg)return;recordUndo(true);
+ if(!S.labels.some(l=>l.toLowerCase()===tg.toLowerCase()))S.labels.push(tg);
+ if(!draft.tags.includes(tg))draft.tags.push(tg);persistDraft();dlg.close();renderEditor()};
+/* ---- read / menu / timer ---- */
+window.noteMenu=e=>{const L=t();if(view==="editor")persistDraft();const n=cur();
+ document.querySelector(".menu")?.remove();const m=document.createElement("div");m.className="menu";m.innerHTML=`
+<button onclick="copyNote()">${L.copy}</button>
+<button onclick="shareNote()">${L.share}</button>
+<button onclick="exportPdf()">${L.exportPdf}</button>
+<button onclick="togglePin()">${n.pinned?L.unpin:L.pin}</button>
+<button onclick="toggleLock()">${n.locked?L.unlock:L.lock}</button>
+<button onclick="deleteNote()" style="color:var(--error)">${L.moveTrash}</button>`;
+ document.body.appendChild(m);setTimeout(()=>addEventListener("click",()=>m.remove(),{once:true}),10)};
+window.copyNote=async()=>{const n=cur();await navigator.clipboard.writeText((n.title?n.title+"\n\n":"")+n.content.text).catch(()=>{});toast(t().copied)};
+window.togglePin=()=>{const n=cur();if(!n.pinned&&S.notes.filter(x=>x.pinned&&!x.deletedAt).length>=4)return toast(t().maxPin);n.pinned=!n.pinned;save();render()};
+window.toggleLock=()=>{const n=cur();n.locked=!n.locked;save();toast(n.locked?t().noteLocked:t().noteUnlocked);render()};
+window.deleteNote=()=>{const L=t();if(!confirm(L.confirmTrashQ+"\n"+L.confirmTrashBody))return;cur().deletedAt=Date.now();save();view="notes";render()};
+window.shareNote=async()=>{const n=cur();const text=(n.title?n.title+"\n\n":"")+n.content.text;
+ if(navigator.share)await navigator.share({title:n.title,text}).catch(()=>{});
+ else{await navigator.clipboard.writeText(text).catch(()=>{});toast(t().copied)}};
+window.exportPdf=()=>{const n=cur();const w=open("","_blank");if(!w)return;
+ w.document.write(`<title>${esc(n.title)}</title><h1>${esc(n.title)}</h1><div style="font-family:sans-serif;white-space:pre-wrap;line-height:1.6">${richHtml(n.content,true)}</div><p>${n.tags.map(tg=>"#"+esc(tg)).join(" ")}</p>`);
+ w.document.close();w.focus();w.print()};
+function renderRead(){const L=t(),n=cur();if(!n){view="notes";return render()}
+ readSecs=0;readPaused=false;timerMode="stopwatch";timerTotal=0;
+ main.innerHTML=`<div class="topbar"><button class="iconbtn" onclick="view='notes';render()">←</button><h1>${L.readTitle}</h1><button class="iconbtn" title="${L.find}" onclick="findRead()">🔍</button><button class="iconbtn" onclick="cycleTextSize()" title="${L.textSize}">T↕</button>${n.locked?`<span class="chip">🔒 ${L.locked}</span>`:`<button class="pill sel" onclick="openEditor()">✎ ${L.edit}</button>`}<button class="iconbtn" onclick="noteMenu(event)">⋮</button></div>
+ <h2 style="margin:8px 2px 14px">${esc(n.title||L.untitled)}</h2>
+ <div class="readbody" id="readBody">${n.content.text?richHtml(n.content,true):`<span class="small">${L.emptyNote}</span>`}</div>
+ ${n.content.bibleRefs?.length?`<p class="small" style="margin-top:14px">${L.refsInNote}</p><div class="pills">${n.content.bibleRefs.map(r=>`<a class="bref" href="${refUrl(r)}" target="_blank" rel="noopener">📖 ${esc(refLabel(r))}</a>`).join("")}</div>`:""}
+ <div class="tags">${n.tags.map(tg=>`<span class="tag">#${esc(tg)}</span>`).join("")}</div>`;
+ bottom.innerHTML=`<div class="readfoot"><span class="hint">${n.locked?L.lockedHint:L.tapHint}</span><button class="timer" id="timerBtn" onclick="toggleTimer()">⏸ 00:00</button><button class="iconbtn" title="${L.timerOptions}" onclick="timerOptions()">⚙</button><button class="secondary" onclick="toggleLock()">${n.locked?"🔓 "+L.unlock:"🔒 "+L.lockShort}</button></div>`;
+ $("#readBody").onclick=e=>{if(!e.target.closest("a")&&!n.locked)openEditor()};
+ if(S.keepScreenOn&&navigator.wakeLock)navigator.wakeLock.request("screen").then(w=>wakeLock=w).catch(()=>{});
+ readTimer=setInterval(()=>{if(readPaused)return;
+  if(timerMode==="countdown"){if(readSecs>0)readSecs--;if(readSecs===0){readPaused=true;if(navigator.vibrate)navigator.vibrate([200,100,200])}}
+  else readSecs++;
+  const b=$("#timerBtn");if(b)b.textContent=(readPaused?"▶ ":"⏸ ")+fmtTimer()},1000)}
+function fmtTimer(){return String(Math.floor(readSecs/60)).padStart(2,"0")+":"+String(readSecs%60).padStart(2,"0")}
+window.toggleTimer=()=>{readPaused=!readPaused;const b=$("#timerBtn");if(b)b.textContent=(readPaused?"▶ ":"⏸ ")+fmtTimer()};
+window.timerOptions=()=>{const L=t();dlg.innerHTML=`<div class="dlghead"><h3>${L.timerOptions}</h3><button class="link" onclick="dlg.close()">${L.close}</button></div>
+<div class="pills"><button class="pill" onclick="setTimer('stopwatch',0)">${L.stopwatch}</button></div>
+<p class="small" style="margin-top:14px">${L.countdown}</p>
+<div class="pills">${[5,10,15,30].map(m=>`<button class="pill" onclick="setTimer('countdown',${m})">${m} min</button>`).join("")}
+<button class="pill" onclick="customTimer()">${L.customDur}</button>
+<button class="pill" onclick="setTimer(timerMode,timerTotal/60)">${L.reset}</button></div>`;dlg.showModal()};
+window.setTimer=(mode,mins)=>{timerMode=mode;timerTotal=mins*60;readSecs=mode==="countdown"?timerTotal:0;readPaused=false;dlg.close();
+ const b=$("#timerBtn");if(b)b.textContent="⏸ "+fmtTimer()};
+window.customTimer=()=>{const L=t(),v=prompt(L.customTitle+" — "+L.minutes,"10");const m=parseInt(v);
+ if(m>=1&&m<=180)setTimer("countdown",m)};
+window.findRead=()=>{const q=prompt(t().find);if(q&&window.find)window.find(q)};
+window.cycleTextSize=()=>{S.textSize={small:"normal",normal:"large",large:"xlarge",xlarge:"small"}[S.textSize];save();render()};
+/* ---- settings / backup ---- */
+function switchRow(title,desc,on,fn){return `<div class="panel"><div class="switchrow"><div class="sp"><h3>${title}</h3><p style="margin:0">${desc}</p></div><button class="switch ${on?"on":""}" onclick="${fn}"></button></div></div>`}
+function renderSettings(){const L=t();
+ const active=S.notes.filter(n=>!n.deletedAt),trashed=S.notes.filter(n=>n.deletedAt);
+ const refs=active.reduce((a,n)=>a+(n.content.bibleRefs?.length||0),0);
+ main.innerHTML=`<div class="topbar"><h1>${L.settings}</h1></div>
+ ${switchRow(L.jwTitle,L.jwDesc,S.jwLibrary,"S.jwLibrary=!S.jwLibrary;save();render()")}
+ <div class="panel"><h3>${L.theme}</h3><p>${L.themeDesc}</p><div class="pills">${[["light","○ "+L.light],["dark","● "+L.dark],["sepia","● "+L.sepia],["blue","● "+L.blue],["system","◐ "+L.system]].map(([v,l])=>`<button class="pill ${S.theme===v?"sel":""}" onclick="S.theme='${v}';save();render()">${l}</button>`).join("")}</div></div>
+ <div class="panel"><h3>${L.language}</h3><p>${L.langDesc}</p><div class="pills"><button class="pill ${S.lang==="it"?"sel":""}" onclick="S.lang='it';save();render()">🇮🇹 IT</button><button class="pill ${S.lang==="en"?"sel":""}" onclick="S.lang='en';save();render()">🇬🇧 EN</button></div></div>
+ <div class="panel"><h3>${L.textSize}</h3><p>${L.textSizeDesc}</p><div class="pills">${[["small",L.small],["normal",L.normal],["large",L.large],["xlarge",L.xlarge]].map(([v,l])=>`<button class="pill ${S.textSize===v?"sel":""}" onclick="S.textSize='${v}';save();render()">${l}</button>`).join("")}</div></div>
+ ${switchRow(L.keepOn,L.keepOnDesc,S.keepScreenOn,"S.keepScreenOn=!S.keepScreenOn;save();render()")}
+ <div class="panel"><h3>${L.refStyle}</h3><p>${L.refStyleDesc}</p><div class="pills"><button class="pill ${S.refStyle==="abbr"?"sel":""}" onclick="S.refStyle='abbr';save();render()">${L.refAbbr}</button><button class="pill ${S.refStyle==="full"?"sel":""}" onclick="S.refStyle='full';save();render()">${L.refFull}</button></div></div>
+ ${switchRow(L.smart,L.smartDesc,S.smartLists,"S.smartLists=!S.smartLists;save();render()")}
+ <div class="panel"><h3>${L.homeLayout}</h3><p>${L.homeLayoutDesc}</p><div class="pills"><button class="pill ${S.layout==="grid"?"sel":""}" onclick="S.layout='grid';save();render()">${L.grid2}</button><button class="pill ${S.layout==="list"?"sel":""}" onclick="S.layout='list';save();render()">${L.list1}</button></div></div>
+ <div class="panel"><h3>${L.backup}</h3><p>${L.backupDesc}</p><div class="rowbtns"><button class="secondary" onclick="document.querySelector('#imp').click()">⬇ ${L.import}</button><button class="primary" onclick="exportBackup()">⬆ ${L.export}</button></div><input id="imp" type="file" accept="application/json" class="hidden" onchange="importBackup(this)"></div>
+ <div class="panel"><h3>💙 ${L.support}</h3><p>${L.supportDesc}</p><div class="pills"><button class="pill" disabled>☕ ${L.coffee} · ${L.soon}</button><button class="pill" disabled>🍽 ${L.meal} · ${L.soon}</button><button class="pill" disabled>♥ ${L.generous} · ${L.soon}</button></div></div>
+ <div class="panel"><h3>${L.info}</h3><p>${L.infoDesc}</p>
+ <p class="small">${L.version}: 2.0.0 (iPhone PWA)<br>${L.statActive}: ${active.length} · ${L.statTrash}: ${trashed.length} · ${L.statLabels}: ${S.labels.length} · ${L.statRefs}: ${refs}</p>
+ <p class="small">${L.disclaimer}</p>
+ <button class="link" onclick="showPrivacy()">${L.privacy}</button>
+ <p class="small">Bible Notes by Informatic Point</p></div>`;nav()}
+window.showPrivacy=()=>{const L=t();dlg.innerHTML=`<div class="dlghead"><h3>${L.privacy}</h3><button class="link" onclick="dlg.close()">${L.close}</button></div><p class="small" style="white-space:pre-wrap;font-size:13px;color:var(--text)">${esc(L.privacyBody)}</p>`;dlg.showModal()};
+window.exportBackup=()=>{const L=t();const notes=S.notes.filter(n=>!n.deletedAt);
+ if(!notes.length)return toast(L.nothingExport);
+ const labels=[...new Set([...S.labels,...notes.flatMap(n=>n.tags)].map(x=>x.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ const payload={version:2,exportedAt:Date.now(),notes,allLabels:labels};
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
+ a.download="Bible Notes backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+window.importBackup=async input=>{const L=t(),f=input.files[0];if(!f)return;
+ try{const d=JSON.parse(await f.text());if(!Array.isArray(d.notes))throw 0;
+  const notes=d.notes.filter(n=>n&&n.content&&typeof n.content.text==="string").map(n=>({id:n.id||"n"+Math.random().toString(36).slice(2),title:n.title||"",content:{text:n.content.text,highlights:n.content.highlights||[],bibleRefs:n.content.bibleRefs||[],links:n.content.links||[],bolds:n.content.bolds||[],italics:n.content.italics||[]},tags:n.tags||[],createdAt:n.createdAt||Date.now(),updatedAt:n.updatedAt||Date.now(),pinned:!!n.pinned,locked:!!n.locked,deletedAt:n.deletedAt||null}));
+  dlg.innerHTML=`<div class="dlghead"><h3>${L.importQ}</h3><button class="link" onclick="dlg.close()">${L.close}</button></div>
+  <p class="small">${L.importSummary(notes.length,(d.allLabels||[]).length)}</p>
+  <div class="rowbtns"><button class="secondary" id="impMerge">${L.merge}</button><button class="primary" id="impReplace">${L.replaceAll}</button></div>`;
+  dlg.showModal();
+  $("#impMerge").onclick=()=>{const ids=new Set(S.notes.map(n=>n.id));notes.forEach(n=>{if(!ids.has(n.id))S.notes.push(n)});
+   S.labels=[...new Set([...S.labels,...(d.allLabels||[])])];save();dlg.close();toast(L.importOk);view="notes";render()};
+  $("#impReplace").onclick=()=>{localStorage.setItem(KEY+"-safety",JSON.stringify(S));
+   S.notes=notes;S.labels=d.allLabels||[];save();dlg.close();toast(L.importOk);view="notes";render()};
+ }catch(e){toast(L.invalidBackup)}};
 const cutoff=Date.now()-30*864e5;S.notes=S.notes.filter(n=>!n.deletedAt||n.deletedAt>cutoff);save();render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
