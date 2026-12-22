@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bible Notes</title>
+<meta name="theme-color" content="#4a90e2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bible Notes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--primary:#4a90e2;--on-primary:#fff;--primary-container:#e1ecff;--on-primary-container:#003087;--bg:#fff;--text:#111;--surface:#fff;--variant:#f3f6fb;--muted:#555;--outline:#e1e5e9;--error:#b3261e;--card-top:#fcf5c9;--card-bottom:#f9eea8;--chip-bg:#e1ecff;--chip-text:#003087;--footer:#fff;--footer-active:rgba(47,126,216,.08);--body-size:15px}
+body[data-theme=dark]{--primary:#8ab4f8;--on-primary:#0b2245;--primary-container:#2b3b5c;--on-primary-container:#e5ecff;--bg:#121212;--text:#f5f5f5;--surface:#1e1e1e;--variant:#22252c;--muted:#aaa;--outline:#333;--error:#f2b8b5;--card-top:#272c35;--card-bottom:#21252d;--chip-bg:#2b3b5c;--chip-text:#e5ecff;--footer:#1e1e1e;--footer-active:rgba(138,180,248,.16)}
+body[data-theme=sepia]{--primary:#b5732c;--primary-container:#f0d8b0;--on-primary-container:#5b3a1a;--bg:#f8f2e6;--text:#3b2b1a;--surface:#f8f2e6;--variant:#f2e4d0;--muted:#6b4b2a;--outline:#e0c8a0;--card-top:#f7e8c6;--card-bottom:#f2dcb0;--chip-bg:#f0d8b0;--chip-text:#5b3a1a;--footer:#f8f2e6;--footer-active:rgba(181,115,44,.12)}
+body[data-theme=blue]{--primary:#003087;--primary-container:#d3e3ff;--on-primary-container:#003087;--bg:#e8f0ff;--text:#102040;--surface:#e8f0ff;--variant:#d9e4ff;--muted:#4a5a80;--outline:#bfd0ff;--card-top:#f2f7ff;--card-bottom:#e4eeff;--chip-bg:#d3e3ff;--chip-text:#003087;--footer:#e8f0ff;--footer-active:rgba(0,48,135,.12)}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent}
+#app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1;padding:14px 16px 96px}
+.topbar{display:flex;align-items:center;gap:8px;min-height:48px}
+.topbar h1{font-size:17px;margin:0;flex:1;font-weight:700}
+.iconbtn{border:0;background:transparent;color:var(--text);font-size:20px;padding:8px;cursor:pointer;border-radius:50%}
+.primary{background:var(--primary);color:var(--on-primary);border:0;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;cursor:pointer}
+.secondary{background:transparent;color:var(--primary);border:1px solid var(--outline);border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer}
+.search{display:flex;align-items:center;gap:8px;border:1px solid var(--outline);border-radius:14px;padding:0 14px;margin:10px 0;background:var(--surface)}
+.search input{flex:1;border:0;outline:0;background:transparent;color:var(--text);height:48px;font-size:15px}
+.sortrow{display:flex;gap:8px;align-items:center;margin:6px 0 14px}
+.sortchip{border:1px solid var(--outline);background:var(--surface);color:var(--text);border-radius:10px;padding:7px 12px;font-size:13px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid.list{grid-template-columns:1fr}
+.card{background:linear-gradient(180deg,var(--card-top),var(--card-bottom));border-radius:16px;padding:14px;min-height:150px;cursor:pointer;display:flex;flex-direction:column;position:relative}
+.card h3{margin:0 0 8px;font-size:15px;padding-right:18px}
+.card p{margin:0;font-size:13px;line-height:1.45;color:var(--text);opacity:.85;flex:1;white-space:pre-wrap;overflow:hidden}
+.card .ref{color:var(--primary);font-size:12px;font-weight:600;margin-top:8px}
+.card .meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:10px}
+.pin{position:absolute;top:10px;right:12px;color:#c0392b;font-size:13px}
+.empty{text-align:center;color:var(--muted);padding:48px 20px;line-height:1.6}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);background:var(--footer);border-top:1px solid var(--outline);display:flex;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:20}
+nav button{flex:1;border:0;background:transparent;color:var(--text);font-size:12px;cursor:pointer;padding:6px;border-radius:999px}
+nav button .ic{display:block;font-size:20px;margin-bottom:2px}
+nav button.active{color:var(--primary)}
+nav button.active .ic{background:var(--footer-active);border-radius:999px;width:56px;margin:0 auto 2px;padding:2px 0}
+.labelrow{display:flex;align-items:center;gap:10px;border:1px solid var(--outline);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--surface)}
+.chip{background:var(--chip-bg);color:var(--chip-text);border-radius:8px;padding:5px 10px;font-size:13px;font-weight:600;border:0;cursor:pointer}
+.labelrow .sp{flex:1}
+.panel{border:1px solid var(--outline);border-radius:18px;padding:16px;margin-bottom:14px;background:var(--surface)}
+.panel h3{margin:0 0 4px;font-size:15px}.panel p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.5}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--outline);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 16px;cursor:pointer;font-size:14px}
+.pill.sel{border-color:var(--primary);color:var(--primary);background:var(--primary-container);font-weight:600}
+.rowbtns{display:flex;gap:10px}.rowbtns>*{flex:1}
+#editorTitle{width:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:19px;font-weight:700;padding:10px 2px}
+#editorBody{width:100%;min-height:46dvh;border:1px solid var(--outline);border-radius:14px;background:var(--surface);color:var(--text);padding:16px;font-size:var(--body-size);line-height:1.65;font-family:inherit;resize:vertical;outline:none}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tag{border:1px solid var(--outline);border-radius:10px;padding:6px 10px;font-size:13px;background:var(--surface)}
+.tag button{border:0;background:none;color:var(--muted);cursor:pointer}
+.toolbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);background:var(--primary-container);display:flex;justify-content:flex-end;gap:18px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));z-index:20}
+.toolbar button{border:0;background:none;color:var(--primary);font-weight:600;font-size:14px;cursor:pointer}
+.readbody{font-size:var(--body-size);line-height:1.7;white-space:pre-wrap;border:1px solid var(--outline);border-radius:14px;padding:16px;background:var(--surface)}
+.readbody .bref{color:var(--primary);font-weight:600;cursor:pointer;text-decoration:none}
+.readfoot{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,100%);background:var(--footer);border-top:1px solid var(--outline);display:flex;align-items:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.readfoot .hint{flex:1;color:var(--primary);font-size:12px;line-height:1.4}
+.timer{background:var(--primary-container);color:var(--on-primary-container);border-radius:999px;padding:7px 12px;font-weight:600;font-size:13px;border:0;cursor:pointer}
+dialog{border:0;border-radius:22px;padding:20px;width:min(480px,92vw);background:var(--surface);color:var(--text);max-height:86dvh}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{margin:0;font-size:16px}
+.dlghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.link{border:0;background:none;color:var(--primary);font-weight:600;cursor:pointer;font-size:14px}
+.sect{font-size:11px;letter-spacing:.08em;color:var(--muted);margin:16px 0 8px;font-weight:700}
+.books{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.books button{border:1px solid var(--outline);background:var(--variant);color:var(--text);border-radius:10px;padding:11px 2px;font-size:13px;cursor:pointer}
+.field{width:100%;border:1px solid var(--outline);border-radius:12px;padding:12px;background:var(--surface);color:var(--text);font-size:15px;margin:8px 0}
+.menu{position:absolute;right:16px;top:56px;background:var(--surface);border:1px solid var(--outline);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:6px;z-index:30;min-width:210px}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--text);padding:11px 12px;font-size:14px;cursor:pointer;border-radius:10px}
+.hidden{display:none!important}
+.install{margin:0 0 14px}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+</style>
+</head>
+<body>
+<div id="app"><main id="main"></main><div id="bottom"></div></div>
+<dialog id="dlg"></dialog>
+<script>
+"use strict";
+const BOOKS=[["Gen","Genesi",50],["Eso","Esodo",40],["Le","Levitico",27],["Nu","Numeri",36],["De","Deuteronomio",34],["Gsè","Giosuè",24],["Gdc","Giudici",21],["Ru","Rut",4],["1Sa","1 Samuele",31],["2Sa","2 Samuele",24],["1Re","1 Re",22],["2Re","2 Re",25],["1Cr","1 Cronache",29],["2Cr","2 Cronache",36],["Esd","Esdra",10],["Ne","Neemia",13],["Est","Ester",10],["Gb","Giobbe",42],["Sl","Salmi",150],["Pr","Proverbi",31],["Ec","Ecclesiaste",12],["Ca","Cantico dei Cantici",8],["Isa","Isaia",66],["Ger","Geremia",52],["La","Lamentazioni",5],["Ez","Ezechiele",48],["Da","Daniele",12],["Os","Osea",14],["Gle","Gioele",3],["Am","Amos",9],["Abd","Abdia",1],["Gna","Giona",4],["Mic","Michea",7],["Na","Naum",3],["Aba","Abacuc",3],["Sof","Sofonia",3],["Ag","Aggeo",2],["Zac","Zaccaria",14],["Mal","Malachia",4],["Mt","Matteo",28],["Mr","Marco",16],["Lu","Luca",24],["Gv","Giovanni",21],["At","Atti",28],["Ro","Romani",16],["1Co","1 Corinti",16],["2Co","2 Corinti",13],["Gal","Galati",6],["Ef","Efesini",6],["Flp","Filippesi",4],["Col","Colossesi",4],["1Ts","1 Tessalonicesi",5],["2Ts","2 Tessalonicesi",3],["1Tm","1 Timoteo",6],["2Tm","2 Timoteo",4],["Tit","Tito",3],["Flm","Filemone",1],["Eb","Ebrei",13],["Gc","Giacomo",5],["1Pt","1 Pietro",5],["2Pt","2 Pietro",3],["1Gv","1 Giovanni",5],["2Gv","2 Giovanni",1],["3Gv","3 Giovanni",1],["Gda","Giuda",1],["Ri","Rivelazione",22]];
+const KEY="bible-notes-pwa-v1";
+const now=Date.now();
+const seed={notes:[
+{id:"n1",title:"Adunanza: punti da ricordare",content:{text:"• Preparare un commento semplice e sincero…",highlights:[],bibleRefs:[],links:[],bolds:[],italics:[]},tags:["Adunanza"],createdAt:now-864e5,updatedAt:now-36e5,pinned:false,locked:false,deletedAt:null},
+{id:"n2",title:"Preghiera",content:{text:"Quando l’ansia si fa sentire, posso rivolgermi a Geova con gratitudine… Flp 4:6,7",highlights:[],bibleRefs:[{start:72,end:82,bookNumber:50,bookName:"Flp",chapter:4,verseSpec:"6,7"}],links:[],bolds:[],italics:[]},tags:["Preghiera"],createdAt:now-864e5,updatedAt:now-72e5,pinned:false,locked:false,deletedAt:null},
+{id:"n3",title:"Studio personale",content:{text:"Umiltà, mitezza e desiderio di giustizia sono qualità da coltivare… Mt 5:3-9",highlights:[],bibleRefs:[{start:68,end:77,bookNumber:40,bookName:"Mt",chapter:5,verseSpec:"3-9"}],links:[],bolds:[],italics:[]},tags:["Studio"],createdAt:now-864e5,updatedAt:now-108e5,pinned:false,locked:false,deletedAt:null},
+{id:"n4",title:"Fiducia e pace",content:{text:"Geova mi guida con amore e mi dà ciò di cui ho bisogno. Nei momenti difficili posso pregare e ritrovare pace. Sl 23:1-3",highlights:[],bibleRefs:[{start:111,end:121,bookNumber:19,bookName:"Sl",chapter:23,verseSpec:"1-3"}],links:[],bolds:[],italics:[]},tags:["Preghiera"],createdAt:now-864e5,updatedAt:now-144e5,pinned:false,locked:false,deletedAt:null}],
+labels:["Adunanza","Preghiera","Studio"],theme:"light",lang:"it",sort:"updated",layout:"grid",textSize:"normal"};
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||structuredClone(seed)}catch(e){S=structuredClone(seed)}
+let view="notes",currentId=null,query="",labelQuery="",labelFilter=null,readTimer=null,readSecs=0,readPaused=false;
+const $=s=>document.querySelector(s),main=$("#main"),bottom=$("#bottom"),dlg=$("#dlg");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function applyTheme(){let t=S.theme;if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.body.dataset.theme=t;document.body.style.setProperty("--body-size",{small:"13.5px",normal:"15px",large:"18px",xlarge:"21px"}[S.textSize]||"15px")}
+function fmtDate(ts){return new Date(ts).toLocaleDateString("it-IT",{day:"numeric",month:"short"}).replace(".","")}
+function activeNotes(){let a=S.notes.filter(n=>!n.deletedAt);if(labelFilter)a=a.filter(n=>n.tags.includes(labelFilter));if(query){const q=query.toLowerCase();a=a.filter(n=>(n.title+" "+n.content.text+" "+n.tags.join(" ")).toLowerCase().includes(q))}a.sort((x,y)=> (y.pinned-x.pinned)||(S.sort==="title"?x.title.localeCompare(y.title):S.sort==="created"?y.createdAt-x.createdAt:y.updatedAt-x.updatedAt));return a}
+function nav(){bottom.innerHTML=`<nav>${[["notes","☰","Note"],["labels","🏷","Etichette"],["settings","⚙","Impostazioni"]].map(([v,i,l])=>`<button class="${view===v?"active":""}" onclick="go('${v}')"><span class="ic">${i}</span>${l}</button>`).join("")}</nav>`}
+window.go=v=>{view=v;labelFilter=null;render()};
+function render(){applyTheme();clearInterval(readTimer);if(view==="notes")renderNotes();else if(view==="labels")renderLabels();else if(view==="settings")renderSettings();else if(view==="editor")renderEditor();else if(view==="read")renderRead();else if(view==="trash")renderTrash()}
+function installBanner(){const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;if(standalone)return"";return `<div class="panel install"><h3>Installa su iPhone</h3><p>Apri questa pagina in Safari, tocca Condividi e poi “Aggiungi alla schermata Home”. Le note restano solo su questo dispositivo.</p></div>`}
+function renderNotes(){const notes=activeNotes();main.innerHTML=`
+<div class="topbar"><h1>Le mie note</h1><button class="iconbtn" title="Cestino" onclick="view='trash';render()">🗑</button><button class="primary" onclick="newNote()">Nuova nota</button></div>
+${installBanner()}
+<div class="search">🔍<input placeholder="Cerca nel testo o nei riferimenti…" value="${esc(query)}" oninput="query=this.value;renderNotesKeep(this)"></div>
+<div class="sortrow"><button class="sortchip" onclick="cycleSort()">⇅ Ordina: ${{updated:"Ultima modifica",created:"Data creazione",title:"Titolo"}[S.sort]}</button>
+<button class="sortchip" onclick="S.layout=S.layout==='grid'?'list':'grid';save();render()">${S.layout==="grid"?"☰ Lista":"▦ Griglia"}</button>
+${labelFilter?`<button class="chip" onclick="labelFilter=null;render()">#${esc(labelFilter)} ✕</button>`:""}</div>
+${notes.length?`<div class="grid ${S.layout}">${notes.map(n=>`<article class="card" onclick="openNote('${n.id}')">${n.pinned?'<span class="pin">📌</span>':""}<h3>${esc(n.title||"Senza titolo")}</h3><p>${esc(n.content.text.slice(0,180))}</p>${n.content.bibleRefs?.length?`<div class="ref">📖 ${esc(n.content.bibleRefs.map(r=>r.bookName+" "+r.chapter+(r.verseSpec?":"+r.verseSpec:"")).join(" · "))}</div>`:""}<div class="meta"><span>${esc(n.tags[0]||"")}</span><span>${fmtDate(n.updatedAt)}</span></div></article>`).join("")}</div>`:`<div class="empty">Nessuna nota.<br>Tocca “Nuova nota” per iniziare.</div>`}`;nav()}
+window.renderNotesKeep=el=>{const v=el.value,pos=el.selectionStart;renderNotes();const i=main.querySelector(".search input");i.focus();i.setSelectionRange(pos,pos)};
+window.cycleSort=()=>{S.sort=S.sort==="updated"?"created":S.sort==="created"?"title":"updated";save();render()};
+window.newNote=()=>{const n={id:"n"+Date.now(),title:"",content:{text:"",highlights:[],bibleRefs:[],links:[],bolds:[],italics:[]},tags:[],createdAt:Date.now(),updatedAt:Date.now(),pinned:false,locked:false,deletedAt:null};S.notes.unshift(n);currentId=n.id;view="editor";save();render()};
+window.openNote=id=>{currentId=id;view="read";render()};
+function cur(){return S.notes.find(n=>n.id===currentId)}
+function renderEditor(){const n=cur();if(!n){view="notes";return render()}
+main.innerHTML=`<div class="topbar"><button class="iconbtn" onclick="saveEditor(false);view='notes';render()">←</button><h1>Modifica nota</h1><button class="iconbtn" title="Cerca nella nota" onclick="findInNote()">🔍</button><button class="iconbtn" title="Anteprima" onclick="saveEditor(false);view='read';render()">👁</button><button class="link" onclick="saveEditor(true)">✓ Salva</button><button class="iconbtn" onclick="noteMenu(event)">⋮</button></div>
+<input id="editorTitle" placeholder="Titolo" value="${esc(n.title)}">
+<textarea id="editorBody" placeholder="Scrivi la tua nota…">${esc(n.content.text)}</textarea>
+<div class="tags">${n.tags.map(t=>`<span class="tag">#${esc(t)} <button onclick="removeTag('${esc(t)}')">✕</button></span>`).join("")}</div>
+<p class="small">Bozza salvata automaticamente su questo dispositivo.</p>`;
+bottom.innerHTML=`<div class="toolbar"><button onclick="undoHint()">↩</button><button onclick="undoHint()">↪</button><span style="flex:1"></span><button onclick="pickBook()">📖 Riferimento</button><button onclick="pickTag()">🏷 Etichetta</button></div>`;
+$("#editorTitle").oninput=$("#editorBody").oninput=()=>saveEditor(false,true)}
+window.saveEditor=(announce,quiet)=>{const n=cur();if(!n)return;const t=$("#editorTitle"),b=$("#editorBody");if(t)n.title=t.value;if(b)n.content.text=b.value;n.updatedAt=Date.now();save();if(announce){view="read";render()}};
+window.undoHint=()=>alert("Annulla/Ripeti: usa la tastiera di iOS (scuoti per annullare).");
+window.findInNote=()=>{const q=prompt("Cerca nella nota");if(!q)return;const b=$("#editorBody");const i=b.value.toLowerCase().indexOf(q.toLowerCase());if(i<0)alert("Non trovato");else{b.focus();b.setSelectionRange(i,i+q.length)}};
+window.removeTag=t=>{saveEditor(false);const n=cur();n.tags=n.tags.filter(x=>x!==t);save();render()};
+window.noteMenu=e=>{saveEditor(false);const n=cur();document.querySelector(".menu")?.remove();const m=document.createElement("div");m.className="menu";m.innerHTML=`
+<button onclick="togglePin()">${n.pinned?"Rimuovi fissaggio":"Fissa nota"}</button>
+<button onclick="toggleLock()">${n.locked?"Sblocca nota":"Blocca nota"}</button>
+<button onclick="shareNote()">Condividi</button>
+<button onclick="exportPdf()">Esporta PDF</button>
+<button onclick="deleteNote()" style="color:var(--error)">Sposta nel cestino</button>`;document.body.appendChild(m);setTimeout(()=>addEventListener("click",()=>m.remove(),{once:true}),10)};
+window.togglePin=()=>{const n=cur();n.pinned=!n.pinned;save();render()};
+window.toggleLock=()=>{const n=cur();n.locked=!n.locked;save();render()};
+window.deleteNote=()=>{const n=cur();n.deletedAt=Date.now();save();view="notes";render()};
+window.shareNote=async()=>{const n=cur();const text=n.title+"\n\n"+n.content.text;if(navigator.share)await navigator.share({title:n.title,text}).catch(()=>{});else{await navigator.clipboard.writeText(text);alert("Nota copiata")}};
+window.exportPdf=()=>{const n=cur();const w=open("","_blank");w.document.write(`<title>${esc(n.title)}</title><h1>${esc(n.title)}</h1><pre style="font-family:sans-serif;white-space:pre-wrap">${esc(n.content.text)}</pre><p>${n.tags.map(t=>"#"+esc(t)).join(" ")}</p>`);w.document.close();w.print()};
+window.pickBook=()=>{saveEditor(false);dlg.innerHTML=`<div class="dlghead"><h3>Seleziona un libro della Bibbia</h3><button class="link" onclick="dlg.close()">Chiudi</button></div>
+<div class="sect">SCRITTURE EBRAICO-ARAMAICHE</div><div class="books">${BOOKS.slice(0,39).map((b,i)=>`<button onclick="pickChapter(${i})">${b[0]}</button>`).join("")}</div>
+<div class="sect">SCRITTURE GRECHE CRISTIANE</div><div class="books">${BOOKS.slice(39).map((b,i)=>`<button onclick="pickChapter(${i+39})">${b[0]}</button>`).join("")}</div>`;dlg.showModal()};
+window.pickChapter=i=>{const b=BOOKS[i];dlg.innerHTML=`<div class="dlghead"><h3>${b[1]}</h3><button class="link" onclick="pickBook()">Indietro</button></div>
+<label class="small">Capitolo (1–${b[2]})</label><input id="chap" class="field" type="number" min="1" max="${b[2]}" value="1">
+<label class="small">Versetti (es. 1-3 oppure 6,7)</label><input id="vers" class="field" placeholder="Facoltativo">
+<button class="primary" style="width:100%" onclick="insertRef(${i})">Inserisci riferimento</button>`;$("#chap").focus()};
+window.insertRef=i=>{const b=BOOKS[i],chap=Math.min(b[2],Math.max(1,parseInt($("#chap").value)||1)),vers=$("#vers").value.trim();const label=`${b[0]} ${chap}${vers?":"+vers:""}`;const n=cur();const start=n.content.text? n.content.text.length+1:0;n.content.text=(n.content.text?n.content.text+" ":"")+label;n.content.bibleRefs=n.content.bibleRefs||[];n.content.bibleRefs.push({start,end:start+label.length,bookNumber:i+1,bookName:b[0],chapter:chap,verseSpec:vers||null});n.updatedAt=Date.now();save();dlg.close();render()};
+window.pickTag=()=>{saveEditor(false);dlg.innerHTML=`<div class="dlghead"><h3>Etichetta</h3><button class="link" onclick="dlg.close()">Chiudi</button></div>
+<div class="pills">${S.labels.map(l=>`<button class="pill" onclick="addTag('${esc(l)}')">#${esc(l)}</button>`).join("")}</div>
+<input id="newTag" class="field" placeholder="Nuova etichetta"><button class="primary" style="width:100%" onclick="addTag(document.querySelector('#newTag').value)">Aggiungi</button>`;dlg.showModal()};
+window.addTag=t=>{t=(t||"").trim();if(!t)return;if(!S.labels.some(l=>l.toLowerCase()===t.toLowerCase()))S.labels.push(t);const n=cur();if(!n.tags.includes(t))n.tags.push(t);save();dlg.close();render()};
+function renderRead(){const n=cur();if(!n){view="notes";return render()}readSecs=0;readPaused=false;
+let body=esc(n.content.text);
+(n.content.bibleRefs||[]).forEach(r=>{const label=`${r.bookName} ${r.chapter}${r.verseSpec?":"+r.verseSpec:""}`;const url=`https://www.jw.org/finder?srcid=jwlshare&wtlocale=I&prefer=lang&bible=${String(r.bookNumber).padStart(2,"0")}${String(r.chapter).padStart(3,"0")}001`;body=body.replace(esc(label),`<a class="bref" href="${url}" target="_blank" rel="noopener">📖 ${esc(label)}</a>`)});
+main.innerHTML=`<div class="topbar"><button class="iconbtn" onclick="view='notes';render()">←</button><h1>Nota</h1><button class="iconbtn" onclick="findRead()">🔍</button><button class="iconbtn" onclick="cycleTextSize()" title="Dimensione testo">T↕</button><button class="pill sel" onclick="view='editor';render()">✎ Modifica</button><button class="iconbtn" onclick="noteMenu(event)">⋮</button></div>
+<h2 style="margin:8px 2px 14px">${esc(n.title||"Senza titolo")}</h2><div class="readbody" id="readBody">${body||'<span class="small">Nota vuota</span>'}</div>
+<div class="tags">${n.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join("")}</div>`;
+bottom.innerHTML=`<div class="readfoot"><span class="hint">Tocca il testo per modificarlo, o una scrittura per aprirla.</span><button class="timer" id="timerBtn" onclick="toggleTimer()">⏸ 00:00</button><button class="secondary" onclick="toggleLock();render()">${n.locked?"🔓 Sblocca":"🔒 Blocca"}</button></div>`;
+$("#readBody").onclick=e=>{if(e.target.tagName!=="A"&&!n.locked){view="editor";render()}};
+readTimer=setInterval(()=>{if(!readPaused){readSecs++;const b=$("#timerBtn");if(b)b.textContent=`⏸ ${String(Math.floor(readSecs/60)).padStart(2,"0")}:${String(readSecs%60).padStart(2,"0")}`}},1000)}
+window.toggleTimer=()=>{readPaused=!readPaused;$("#timerBtn").textContent=(readPaused?"▶ ":"⏸ ")+$("#timerBtn").textContent.slice(2)};
+window.findRead=()=>{const q=prompt("Cerca nella nota");if(q&&!cur().content.text.toLowerCase().includes(q.toLowerCase()))alert("Non trovato")};
+window.cycleTextSize=()=>{S.textSize={small:"normal",normal:"large",large:"xlarge",xlarge:"small"}[S.textSize];save();render()};
+function renderLabels(){const labels=S.labels.filter(l=>l.toLowerCase().includes(labelQuery.toLowerCase()));
+main.innerHTML=`<div class="topbar"><h1>Etichette</h1><button class="primary" onclick="newLabel()">Nuova etichetta</button></div>
+<div class="search">🔍<input placeholder="Cerca etichette…" value="${esc(labelQuery)}" oninput="labelQuery=this.value;const p=this.selectionStart;renderLabels();const i=main.querySelector('.search input');i.focus();i.setSelectionRange(p,p)"></div>
+${labels.map(l=>`<div class="labelrow"><button class="chip" onclick="labelFilter='${esc(l)}';view='notes';render()">${esc(l)}</button><span class="sp"></span><span class="small">${S.notes.filter(n=>!n.deletedAt&&n.tags.includes(l)).length}</span><button class="iconbtn" onclick="labelFilter='${esc(l)}';view='notes';render()">🔍</button><button class="iconbtn" onclick="renameLabel('${esc(l)}')">✎</button><button class="iconbtn" style="color:var(--error)" onclick="deleteLabel('${esc(l)}')">🗑</button></div>`).join("")||'<div class="empty">Nessuna etichetta.</div>'}`;nav()}
+window.newLabel=()=>{const l=prompt("Nome etichetta");if(l?.trim()&&!S.labels.includes(l.trim())){S.labels.push(l.trim());save();render()}};
+window.renameLabel=l=>{const v=prompt("Rinomina etichetta",l);if(!v?.trim())return;S.labels=S.labels.map(x=>x===l?v.trim():x);S.notes.forEach(n=>n.tags=n.tags.map(x=>x===l?v.trim():x));save();render()};
+window.deleteLabel=l=>{if(!confirm(`Eliminare l’etichetta “${l}”? Le note restano.`))return;S.labels=S.labels.filter(x=>x!==l);S.notes.forEach(n=>n.tags=n.tags.filter(x=>x!==l));save();render()};
+function renderTrash(){const notes=S.notes.filter(n=>n.deletedAt);
+main.innerHTML=`<div class="topbar"><button class="iconbtn" onclick="view='notes';render()">←</button><h1>Cestino</h1></div><p class="small">Le note eliminate vengono rimosse automaticamente dopo 30 giorni.</p>
+${notes.map(n=>`<div class="labelrow"><span class="sp"><b>${esc(n.title||"Senza titolo")}</b><br><span class="small">${fmtDate(n.deletedAt)}</span></span><button class="secondary" onclick="restoreNote('${n.id}')">Ripristina</button><button class="iconbtn" style="color:var(--error)" onclick="purgeNote('${n.id}')">🗑</button></div>`).join("")||'<div class="empty">Cestino vuoto.</div>'}`;nav()}
+window.restoreNote=id=>{S.notes.find(n=>n.id===id).deletedAt=null;save();render()};
+window.purgeNote=id=>{if(confirm("Eliminare definitivamente?")){S.notes=S.notes.filter(n=>n.id!==id);save();render()}};
+function renderSettings(){main.innerHTML=`<div class="topbar"><h1>Impostazioni</h1></div>
+<div class="panel"><h3>Tema</h3><p>Scegli lo stile dell’app.</p><div class="pills">${[["light","○ Chiaro"],["dark","● Scuro"],["sepia","● Seppia"],["blue","● Blu"],["system","◐ Sistema"]].map(([v,l])=>`<button class="pill ${S.theme===v?"sel":""}" onclick="S.theme='${v}';save();render()">${l}</button>`).join("")}</div></div>
+<div class="panel"><h3>Lingua</h3><p>Scegli la tua lingua.</p><div class="pills"><button class="pill ${S.lang==="it"?"sel":""}" onclick="S.lang='it';save();render()">🇮🇹 IT</button><button class="pill ${S.lang==="en"?"sel":""}" onclick="S.lang='en';save();render();alert('English interface: coming with the next update. Notes and data are unchanged.')">🇬🇧 EN</button></div></div>
+<div class="panel"><h3>Dimensione testo</h3><p>Per lettura ed editor.</p><div class="pills">${[["small","Piccola"],["normal","Normale"],["large","Grande"],["xlarge","Molto grande"]].map(([v,l])=>`<button class="pill ${S.textSize===v?"sel":""}" onclick="S.textSize='${v}';save();render()">${l}</button>`).join("")}</div></div>
+<div class="panel"><h3>Esporta / importa note</h3><p>Salva un backup delle tue note o ripristinalo da file. Formato compatibile con Bible Notes Android.</p><div class="rowbtns"><button class="secondary" onclick="document.querySelector('#imp').click()">⬇ Importa</button><button class="primary" onclick="exportBackup()">⬆ Esporta</button></div><input id="imp" type="file" accept="application/json" class="hidden" onchange="importBackup(this)"></div>
+<div class="panel"><h3>💙 Sostieni Bible Notes</h3><p>L’app resta completamente gratuita e sbloccata. Se ti è utile, puoi offrire un contributo facoltativo.</p><div class="pills"><button class="pill" disabled>☕ Offri un caffè · Presto</button><button class="pill" disabled>🍽 Sostegno standard · Presto</button><button class="pill" disabled>♥ Sostegno speciale · Presto</button></div></div>
+<div class="panel"><h3>Privacy</h3><p>Nessun account, nessuna pubblicità, nessun tracciamento. Le note sono salvate solo su questo dispositivo.</p><p class="small">Bible Notes by Informatic Point · Versione iPhone (PWA) 1.0</p></div>`;nav()}
+window.exportBackup=()=>{const payload={version:2,exportedAt:Date.now(),notes:S.notes.filter(n=>!n.deletedAt),allLabels:S.labels};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));a.download="Bible Notes backup.json";a.click();URL.revokeObjectURL(a.href)};
+window.importBackup=async input=>{const f=input.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.notes))throw 0;const replace=confirm("OK = sostituisci tutte le note. Annulla = unisci al backup attuale.");if(replace){S.notes=d.notes;S.labels=d.allLabels||[]}else{const ids=new Set(S.notes.map(n=>n.id));d.notes.forEach(n=>{if(!ids.has(n.id))S.notes.push(n)});S.labels=[...new Set([...S.labels,...(d.allLabels||[])])]}save();alert("Importazione completata");view="notes";render()}catch(e){alert("File di backup non valido")}};
+const cutoff=Date.now()-30*864e5;S.notes=S.notes.filter(n=>!n.deletedAt||n.deletedAt>cutoff);save();render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
