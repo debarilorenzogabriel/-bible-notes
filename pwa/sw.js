@@ -1,4 +1,4 @@
-const CACHE = "bible-notes-pwa-v3";
+const CACHE = "bible-notes-pwa-v4";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "../app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
