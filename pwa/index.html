@@ -1006,8 +1006,8 @@ function renderSettings(){const L=t();
  ${hasSafety?`<button class="secondary fullbtn" onclick="restoreSafety()">${ic("history",18)} ${L.restoreSafety}</button>`:""}
  <input id="imp" type="file" accept=".json,application/json,text/plain,*/*" class="hidden" onchange="importBackup(this)"></div>
  <div class="panel"><h3><span class="hic">${ic("volunteer",20)}</span>${L.support}</h3><p>${L.supportDesc}</p>
- <div class="tiergrid">${[["coffee",L.coffee],["restaurant",L.meal],["heart",L.generous]].map(([i,l])=>
- `<button class="tier" disabled><span class="hic">${ic(i,18)}</span><span class="tname">${l}</span><span class="tprice">${L.soon}</span></button>`).join("")}</div></div>
+ <div class="tiergrid">${[["coffee",L.coffee,"1.99"],["restaurant",L.meal,"4.99"],["heart",L.generous,"9.99"]].map(([i,l,a])=>
+ `<a class="tier" href="https://paypal.me/InformaticPoint/${a}EUR" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit"><span class="hic">${ic(i,18)}</span><span class="tname">${l}</span><span class="tprice">€${a.replace(".",",")}</span></a>`).join("")}</div></div>
  <div class="panel"><h3><span class="hic">${ic("info",20)}</span>${L.info}</h3><p>${L.infoDesc}</p>
  <span class="versionbadge">Bible Notes v2.0.0</span>
  <div class="statgrid">
